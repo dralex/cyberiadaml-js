@@ -10,6 +10,9 @@ The exports of `@kruzhok-team/cyberiadaml-js` 2.0. The changes from 1.x are summ
 * `CGMLParseOptions` - `strict?: boolean` (default `false`): no dialect repairs, any ERROR
   finding throws.
 
+`parseCGML` reads state machines: an architecture document (specified) throws `CGMLError`; it
+is read by `core.read` with the `architecture` option.
+
 ## Writing
 
 * `exportGraphml(elements: CGMLElements): string` - writes a standard document; throws
@@ -50,14 +53,18 @@ Kept from 1.x: `createEmptyElements()`, `createEmptyTextElements()`, `emptyCGMLS
 The standard-compliant core under the 2.0 interface, the same as `cyberiadaml_py.core` with the
 names in camelCase.
 
-* `core.read(data: string | Uint8Array, options?: { strict?: boolean }): core.Document` - reads a
-  document. Strict: no dialect repairs, any ERROR finding throws. Permissive (default): dialect
-  repairs, only fatal findings throw. Throws `core.CGMLError`.
-* `core.write(document: core.Document): string` - writes a standard document; throws
+* `core.read(data: string | Uint8Array, options?: { strict?: boolean, architecture?: boolean }):
+  core.Document` - reads a document. Strict: no dialect repairs, any ERROR finding throws.
+  Permissive (default): dialect repairs, only fatal findings throw. Throws `core.CGMLError`. An
+  architecture document (specified) is read only with `architecture: true`; without it the read
+  throws, naming the architecture (`CGML-ARCH-3.1-2`).
+* `core.write(document: core.Document): string` - writes a standard document, an architecture
+  in its dialect; throws
   `core.CGMLError` when the result breaks a MUST rule (the output is read back strictly).
 * `core.dump(document: core.Document): string` - the canonical dump of the validator
   specification §7.
-* `core.FORMAT_STANDARD`, `core.FORMAT_LAPKI`; `core.ERROR`, `core.WARNING`, `core.INFO`.
+* `core.FORMAT_STANDARD`, `core.FORMAT_LAPKI`, `core.FORMAT_ARCHITECTURE` (specified);
+  `core.ERROR`, `core.WARNING`, `core.INFO`.
 * `core.CGMLError extends Error` - `findings: core.Finding[]`; `core.Finding` - `rule`, `req`,
   `layer`, `severity`, `message`, `line?`, `column?`, `path?`.
 
@@ -80,6 +87,18 @@ Model classes (`instanceof` tells the node kinds apart); every element has `id`,
 * `Block` - `kind`, `trigger`, `param`, `guard`, `behaviour`, `verbatim`; `Param` - `name`,
   `value`, `line`; `KeyDecl` - `id`, `forKind`, `attrName`, `attrType`; `Extension` - `key`,
   `text`, `elem`; `Point`, `Rect`.
+
+The architecture model (specified), as `cyberiadaml_py.core` and the validator specification §9:
+a `Document` with `isArchitecture` has no machines and one `architecture`:
+
+* `Architecture` - `id` (the root graph), `children` (`Element` | `Level` | `Junction` |
+  `Comment`), `connections`, `links`;
+* `Element` - `name` (the id of the instance), `records: Param[]` (`type/` first), `geometry`,
+  `color`, `ports: Port[]`; `record(name)`;
+* `Port` - `name`, `geometry`; `Junction` - `geometry`;
+* `Level` - `name`, `records` (`level/`, `time/`), `geometry`, `children`;
+* `Connection` - `source`, `target`, `records` (`label/`), `polyline`, `sourcePoint`,
+  `targetPoint`, `labelGeometry`, `color`.
 
 ## Types
 
