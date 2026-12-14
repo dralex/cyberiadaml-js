@@ -1,0 +1,64 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: short
+meta:
+  param "geometry": "short"
+  param "name": "Вольтметр-регистратор"
+  param "platform": "ArduinoUno"
+architecture:
+  element "R1":
+    name: "R1"
+    record "type": "resistor"
+    record "R": "22 kOhm"
+    geometry: rect 120.00 65.00 80.00 30.00
+    port "R1:1":
+      name: "1"
+    port "R1:2":
+      name: "2"
+  element "R2":
+    name: "R2"
+    record "type": "resistor"
+    record "R": "10 kOhm"
+    geometry: rect 230.00 120.00 30.00 80.00
+    port "R2:1":
+      name: "1"
+    port "R2:2":
+      name: "2"
+  element "in15":
+    name: "in15"
+    record "type": "pin"
+    record "name": "Вход 15 В"
+    geometry: rect 200.00 20.00 60.00 20.00
+    port "in15:1":
+      name: "1"
+  junction "j1":
+    geometry: point 245.00 80.00
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "socket15":
+    name: "socket15"
+    record "type": "socket"
+    record "name": "Гнездо 15 В"
+    record "U_max": "16 V"
+    geometry: rect 0.00 60.00 90.00 40.00
+    port "socket15:plus":
+      name: "+"
+  element "uno":
+    name: "uno"
+    record "type": "arduino-uno-r3"
+    record "name": "Прибор"
+    record "serial.baud": "9600"
+    record "run": "instrument.graphml"
+    geometry: rect 300.00 200.00 420.00 160.00
+    port "uno:A1":
+      name: "A1"
+      geometry: point 60.00 0.00
+    port "uno:GND":
+      name: "GND"
+      geometry: point 0.00 120.00
+  connection "w2": "R1:2" -> "j1"
+  connection "w6": "R2:2" -> "uno:GND"
+  connection "w3": "j1" -> "R2:1"
+  connection "w5": "j1" -> "in15:1"
+  connection "w4": "j1" -> "uno:A1"
+  connection "w1": "socket15:plus" -> "R1:1"

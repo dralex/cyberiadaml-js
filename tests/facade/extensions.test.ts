@@ -31,8 +31,9 @@ const EXAMPLES = join(__dirname, '..', 'examples', 'standard');
 const MANIFEST: Record<string, { reject?: string }> = JSON.parse(
   readFileSync(join(EXAMPLES, 'manifest.json'), 'utf-8'),
 ).fixtures;
+// the 2.0 interface reads state machines: the architectures are left out
 const POSITIVE = Object.keys(MANIFEST)
-  .filter((n) => MANIFEST[n].reject === undefined)
+  .filter((n) => MANIFEST[n].reject === undefined && !n.startsWith('arch/'))
   .sort();
 
 function read(name: string): CGMLElements {

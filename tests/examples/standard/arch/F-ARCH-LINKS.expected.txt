@@ -1,0 +1,69 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: full
+meta:
+  param "geometry": "full"
+  param "name": "Links"
+  param "platform": "ArduinoUno"
+architecture:
+  level "lScenario":
+    name: "Scenario"
+    record "level": "scenario"
+    record "time": "10 ms"
+    geometry: rect 0.00 0.00 640.00 260.00
+    element "uno":
+      name: "uno"
+      record "type": "arduino-uno-r3"
+      record "run": "main.graphml"
+      geometry: rect 20.00 40.00 420.00 180.00
+      port "uno:D2":
+        name: "D2"
+        geometry: point 60.00 0.00
+      port "uno:GND":
+        name: "GND"
+        geometry: point 0.00 120.00
+      port "uno:USB":
+        name: "USB"
+        geometry: point 420.00 90.00
+  comment "cNote" informal:
+    markup: "plain"
+    body: "The log goes to the robot computer."
+    geometry: rect 500.00 320.00 200.00 60.00
+  junction "j1":
+    geometry: point 180.00 290.00
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "ok":
+    name: "ok"
+    record "type": "button"
+    geometry: rect 100.00 320.00 70.00 40.00
+    port "ok:1":
+      name: "1"
+      geometry: point 35.00 0.00
+    port "ok:2":
+      name: "2"
+      geometry: point 70.00 20.00
+  element "robot":
+    name: "robot"
+    record "type": "pc"
+    record "name": "Robot computer"
+    record "colour": "red"
+    record "architecture": "robot.graphml"
+    geometry: rect 760.00 80.00 140.00 80.00
+    port "robot:USB":
+      name: "USB"
+      geometry: point 0.00 40.00
+  connection "w2": "j1" -> "uno:D2"
+  connection "w1": "ok:1" -> "j1"
+  connection "w3": "ok:2" -> "uno:GND"
+  connection "d1": "uno:USB" -> "robot:USB"
+    record "label": "CSV"
+    polyline: point 600.00 130.00 point 700.00 120.00
+    source-point: point 420.00 90.00
+    target-point: point 0.00 40.00
+    label-geometry: point 650.00 110.00
+  comment-link "cNote-d1": "cNote" -> "d1" pivot ""
+  comment-link "cNote-j1": "cNote" -> "j1" pivot ""
+  comment-link "cNote-lScenario": "cNote" -> "lScenario" pivot ""
+  comment-link "cNote-robot": "cNote" -> "robot" pivot ""
+  comment-link "cNote-uno-USB": "cNote" -> "uno:USB" pivot ""

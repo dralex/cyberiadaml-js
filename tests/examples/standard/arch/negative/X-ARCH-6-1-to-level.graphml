@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ Base
+
+platform/ ArduinoUno</data>
+  </node>
+  <node id="R1">
+    <data key="dName">R1</data>
+    <data key="dData">type/ resistor
+
+R/ 10 kOhm</data>
+    <data key="dGeometry"><rect x="120" y="65" width="80" height="30"/></data>
+    <graph id="R1:">
+      <node id="R1:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="R1:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="j1"><data key="dVertex">junction</data><data key="dGeometry"><point x="245" y="80"/></data></node>
+  <node id="lScenario">
+    <data key="dName">Scenario</data>
+    <data key="dData">level/ scenario
+
+time/ 10 ms</data>
+    <data key="dGeometry"><rect x="280" y="180" width="460" height="200"/></data>
+    <graph id="lScenario:">
+      <node id="uno">
+        <data key="dName">uno</data>
+        <data key="dData">type/ arduino-uno-r3</data>
+        <data key="dGeometry"><rect x="20" y="20" width="420" height="160"/></data>
+        <graph id="uno:">
+          <node id="uno:A1"><data key="dVertex">port</data><data key="dName">A1</data></node>
+          <node id="uno:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+        </graph>
+      </node>
+    </graph>
+  </node>
+  <edge id="w4" source="R1:2" target="lScenario"/>
+  <edge id="w1" source="R1:1" target="j1"/>
+  <edge id="w2" source="j1" target="uno:A1"/>
+  <edge id="w3" source="R1:2" target="uno:GND"/>
+</graph>
+</graphml>

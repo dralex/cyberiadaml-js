@@ -620,6 +620,73 @@
         "CGML-FA-3.3-2"
       ]
     },
+    "arch/F-ARCH-MIN": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-3.1-1",
+        "CGML-ARCH-3.2-1",
+        "CGML-ARCH-3.2-2",
+        "CGML-ARCH-3.3-1",
+        "CGML-ARCH-4.1-1",
+        "CGML-ARCH-4.1-2",
+        "CGML-ARCH-4.1-3",
+        "CGML-ARCH-5-1",
+        "CGML-ARCH-5.1-1",
+        "CGML-ARCH-5.1-2",
+        "CGML-ARCH-5.2-1",
+        "CGML-ARCH-6-1",
+        "CGML-ARCH-8-1"
+      ]
+    },
+    "arch/F-ARCH-LEVELS": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-6-1",
+        "CGML-ARCH-9-1",
+        "CGML-ARCH-9-2",
+        "CGML-ARCH-9-3"
+      ]
+    },
+    "arch/F-ARCH-LINKS": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-4.1-4",
+        "CGML-ARCH-6-2",
+        "CGML-ARCH-6-3",
+        "CGML-ARCH-10-1",
+        "CGML-ARCH-11-1",
+        "CGML-ARCH-3.2-3",
+        "CGML-ARCH-5.1-3"
+      ]
+    },
+    "arch/F-ARCH-VOLTMETER": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-6-2",
+        "CGML-ARCH-8-1"
+      ]
+    },
+    "arch/F-ARCH-HSMBOX": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-8-1",
+        "CGML-ARCH-11-1"
+      ]
+    },
+    "arch/negative/X-ARCH-11-2-component": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-11-2"
+      ],
+      "report": "CGML-ARCH-11-2"
+    },
+    "arch/negative/X-ARCH-3.3-2-standard-version": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-3.3-2"
+      ],
+      "report": "CGML-ARCH-3.3-2"
+    },
     "negative/X-FA-5-2-two-machines": {
       "reject": "CGML-FA-5-2"
     },
@@ -685,6 +752,90 @@
     },
     "negative/X-FA-4-3-symbol-not-in-alphabet": {
       "reject": "CGML-FA-4-3"
+    },
+    "arch/negative/X-ARCH-3.1-3-formal-name": {
+      "reject": "CGML-ARCH-3.1-3"
+    },
+    "arch/negative/X-ARCH-3.1-3-region-key": {
+      "reject": "CGML-ARCH-3.1-3"
+    },
+    "arch/negative/X-ARCH-3.1-3-state-machine-key": {
+      "reject": "CGML-ARCH-3.1-3"
+    },
+    "arch/negative/X-ARCH-3.2-1-two-graphs": {
+      "reject": "CGML-ARCH-3.2-1"
+    },
+    "arch/negative/X-ARCH-3.2-2-edge-in-level": {
+      "reject": "CGML-ARCH-3.2-2"
+    },
+    "arch/negative/X-ARCH-3.3-1-no-meta": {
+      "reject": "CGML-ARCH-3.3-1"
+    },
+    "arch/negative/X-ARCH-3.3-1-no-platform": {
+      "reject": "CGML-ARCH-3.3-1"
+    },
+    "arch/negative/X-ARCH-4.1-1-duplicate": {
+      "reject": "CGML-ARCH-4.1-1"
+    },
+    "arch/negative/X-ARCH-4.1-1-not-formal": {
+      "reject": "CGML-ARCH-4.1-1"
+    },
+    "arch/negative/X-ARCH-4.1-2-no-body": {
+      "reject": "CGML-ARCH-4.1-2"
+    },
+    "arch/negative/X-ARCH-4.1-2-type-not-first": {
+      "reject": "CGML-ARCH-4.1-2"
+    },
+    "arch/negative/X-ARCH-4.1-2-type-space": {
+      "reject": "CGML-ARCH-4.1-2"
+    },
+    "arch/negative/X-ARCH-4.1-3-name": {
+      "reject": "CGML-ARCH-4.1-3"
+    },
+    "arch/negative/X-ARCH-4.1-3-repeated": {
+      "reject": "CGML-ARCH-4.1-3"
+    },
+    "arch/negative/X-ARCH-4.1-3-reserved": {
+      "reject": "CGML-ARCH-4.1-3"
+    },
+    "arch/negative/X-ARCH-5-1-choice": {
+      "reject": "CGML-ARCH-5-1"
+    },
+    "arch/negative/X-ARCH-5.1-1-junction-in-element": {
+      "reject": "CGML-ARCH-5.1-1"
+    },
+    "arch/negative/X-ARCH-5.1-1-port-in-root": {
+      "reject": "CGML-ARCH-5.1-1"
+    },
+    "arch/negative/X-ARCH-5.1-1-port-no-name": {
+      "reject": "CGML-ARCH-5.1-1"
+    },
+    "arch/negative/X-ARCH-5.1-2-duplicate-port": {
+      "reject": "CGML-ARCH-5.1-2"
+    },
+    "arch/negative/X-ARCH-5.2-1-rect": {
+      "reject": "CGML-ARCH-5.2-1"
+    },
+    "arch/negative/X-ARCH-6-1-to-element": {
+      "reject": "CGML-ARCH-6-1"
+    },
+    "arch/negative/X-ARCH-6-1-to-level": {
+      "reject": "CGML-ARCH-6-1"
+    },
+    "arch/negative/X-ARCH-6-2-trigger": {
+      "reject": "CGML-ARCH-6-2"
+    },
+    "arch/negative/X-ARCH-6-2-two-records": {
+      "reject": "CGML-ARCH-6-2"
+    },
+    "arch/negative/X-ARCH-8-1-empty": {
+      "reject": "CGML-ARCH-8-1"
+    },
+    "arch/negative/X-ARCH-9-1-nested-level": {
+      "reject": "CGML-ARCH-9-1"
+    },
+    "arch/negative/X-ARCH-9-2-time": {
+      "reject": "CGML-ARCH-9-2"
     }
   },
   "twins": [

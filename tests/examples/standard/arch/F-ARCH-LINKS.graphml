@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<key id="dGeometry" for="edge" attr.name="geometry"/>
+<key id="dSourcePoint" for="edge" attr.name="sourcePoint"/>
+<key id="dTargetPoint" for="edge" attr.name="targetPoint"/>
+<key id="dLabelGeometry" for="edge" attr.name="labelGeometry"/>
+<key id="dPivot" for="edge" attr.name="pivot" attr.type="string"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ Links
+
+platform/ ArduinoUno
+
+geometry/ full</data>
+  </node>
+  <node id="lScenario">
+    <data key="dName">Scenario</data>
+    <data key="dData">level/ scenario
+
+time/ 10 ms</data>
+    <data key="dGeometry"><rect x="0" y="0" width="640" height="260"/></data>
+    <graph id="lScenario:">
+      <node id="uno">
+        <data key="dName">uno</data>
+        <data key="dData">type/ arduino-uno-r3
+
+run/ main.graphml</data>
+        <data key="dGeometry"><rect x="20" y="40" width="420" height="180"/></data>
+        <graph id="uno:">
+          <node id="uno:D2"><data key="dVertex">port</data><data key="dName">D2</data><data key="dGeometry"><point x="60" y="0"/></data></node>
+          <node id="uno:GND"><data key="dVertex">port</data><data key="dName">GND</data><data key="dGeometry"><point x="0" y="120"/></data></node>
+          <node id="uno:USB"><data key="dVertex">port</data><data key="dName">USB</data><data key="dGeometry"><point x="420" y="90"/></data></node>
+        </graph>
+      </node>
+    </graph>
+  </node>
+  <node id="robot">
+    <data key="dName">robot</data>
+    <data key="dData">type/ pc
+
+name/ Robot computer
+
+colour/ red
+
+architecture/ robot.graphml</data>
+    <data key="dGeometry"><rect x="760" y="80" width="140" height="80"/></data>
+    <graph id="robot:">
+      <node id="robot:USB"><data key="dVertex">port</data><data key="dName">USB</data><data key="dGeometry"><point x="0" y="40"/></data></node>
+    </graph>
+  </node>
+  <node id="ok">
+    <data key="dName">ok</data>
+    <data key="dData">type/ button</data>
+    <data key="dGeometry"><rect x="100" y="320" width="70" height="40"/></data>
+    <graph id="ok:">
+      <node id="ok:1"><data key="dVertex">port</data><data key="dName">1</data><data key="dGeometry"><point x="35" y="0"/></data></node>
+      <node id="ok:2"><data key="dVertex">port</data><data key="dName">2</data><data key="dGeometry"><point x="70" y="20"/></data></node>
+    </graph>
+  </node>
+  <node id="j1"><data key="dVertex">junction</data><data key="dGeometry"><point x="180" y="290"/></data></node>
+  <node id="cNote">
+    <data key="dNote">informal</data>
+    <data key="dData">The log goes to the robot computer.</data>
+    <data key="dGeometry"><rect x="500" y="320" width="200" height="60"/></data>
+  </node>
+  <edge id="w1" source="ok:1" target="j1"/>
+  <edge id="w2" source="j1" target="uno:D2"/>
+  <edge id="w3" source="ok:2" target="uno:GND"/>
+  <edge id="d1" source="uno:USB" target="robot:USB">
+    <data key="dData">label/ CSV</data>
+    <data key="dGeometry"><point x="600" y="130"/><point x="700" y="120"/></data>
+    <data key="dSourcePoint"><point x="420" y="90"/></data>
+    <data key="dTargetPoint"><point x="0" y="40"/></data>
+    <data key="dLabelGeometry"><point x="650" y="110"/></data>
+  </edge>
+  <edge id="cNote-robot" source="cNote" target="robot"><data key="dPivot"/></edge>
+  <edge id="cNote-uno-USB" source="cNote" target="uno:USB"><data key="dPivot"/></edge>
+  <edge id="cNote-j1" source="cNote" target="j1"><data key="dPivot"/></edge>
+  <edge id="cNote-d1" source="cNote" target="d1"><data key="dPivot"/></edge>
+  <edge id="cNote-lScenario" source="cNote" target="lScenario"><data key="dPivot"/></edge>
+</graph>
+</graphml>

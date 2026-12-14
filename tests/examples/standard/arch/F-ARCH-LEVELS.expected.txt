@@ -1,0 +1,55 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: short
+meta:
+  param "geometry": "short"
+  param "name": "Levels"
+  param "platform": "ArduinoUno"
+architecture:
+  level "lScenario":
+    name: "Scenario"
+    record "level": "scenario"
+    record "time": "10 ms"
+    geometry: rect 0.00 0.00 600.00 200.00
+    junction "j1":
+      geometry: point 500.00 100.00
+    element "uno":
+      name: "uno"
+      record "type": "arduino-uno-r3"
+      record "run": "blink.graphml"
+      geometry: rect 20.00 40.00 400.00 140.00
+      port "uno:D7":
+        name: "D7"
+      port "uno:GND":
+        name: "GND"
+      port "uno:USB":
+        name: "USB"
+  level "lReaction":
+    name: "Reaction"
+    record "level": "reaction"
+    record "time": "1 ms"
+    geometry: rect 0.00 220.00 600.00 120.00
+    junction "j2":
+      geometry: point 500.00 60.00
+    element "ok":
+      name: "ok"
+      record "type": "button"
+      record "name": "Start button"
+      geometry: rect 20.00 40.00 70.00 40.00
+      port "ok:1":
+        name: "1"
+      port "ok:2":
+        name: "2"
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "pc":
+    name: "pc"
+    record "type": "pc"
+    geometry: rect 650.00 60.00 100.00 50.00
+    port "pc:USB":
+      name: "USB"
+  connection "w3": "j1" -> "uno:D7"
+  connection "w2": "j2" -> "j1"
+  connection "w1": "ok:1" -> "j2"
+  connection "w4": "ok:2" -> "uno:GND"
+  connection "d1": "uno:USB" -> "pc:USB"

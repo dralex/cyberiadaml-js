@@ -33,9 +33,20 @@ const MANIFEST: Record<string, { reject?: string }> = JSON.parse(
 const names = Object.keys(MANIFEST).sort();
 const POSITIVE = names.filter((n) => MANIFEST[n].reject === undefined);
 const NEGATIVE = names.filter((n) => MANIFEST[n].reject !== undefined);
+// the architecture documents (the suite's arch/ examples) are read with the architecture option
+const ARCH_DIR = 'arch/';
+const ARCHITECTURES = POSITIVE.filter((n) => n.startsWith(ARCH_DIR));
 
 function data(name: string): Uint8Array {
   return new Uint8Array(readFileSync(join(EXAMPLES, name + '.graphml')));
+}
+
+function read(text: string | Uint8Array, name: string, strict: boolean): core.Document {
+  return core.read(text, { strict, architecture: name.startsWith(ARCH_DIR) });
+}
+
+function label(name: string): string {
+  return ARCHITECTURES.includes(name) ? core.FORMAT_ARCHITECTURE : core.FORMAT_STANDARD;
 }
 
 function expected(name: string): string {
@@ -69,29 +80,30 @@ function failure(read: () => unknown): core.CGMLError {
 test('the snapshot holds the examples', () => {
   expect(POSITIVE.length).toBeGreaterThanOrEqual(35);
   expect(NEGATIVE.length).toBeGreaterThanOrEqual(56);
+  expect(ARCHITECTURES.length).toBeGreaterThanOrEqual(7);
 });
 
 test.each(POSITIVE)('%s reads strictly to its canonical dump', (name) => {
-  const document = core.read(data(name), { strict: true });
+  const document = read(data(name), name, true);
   expect(core.dump(document)).toBe(expected(name));
-  expect(document.label).toBe(core.FORMAT_STANDARD);
+  expect(document.label).toBe(label(name));
 });
 
 test.each(POSITIVE)('%s reads permissively without a repair', (name) => {
-  const document = core.read(data(name));
+  const document = read(data(name), name, false);
   expect(document.findings.filter((f) => f.layer === 0)).toEqual([]);
   expect(document.findings.filter((f) => f.severity === core.ERROR)).toEqual([]);
 });
 
 test.each(NEGATIVE)('%s is rejected strictly with its requirement', (name) => {
-  const error = failure(() => core.read(data(name), { strict: true }));
+  const error = failure(() => read(data(name), name, true));
   expect([...cited(error.findings)]).toContain(MANIFEST[name].reject);
 });
 
 test.each(NEGATIVE)('%s is reported, rejected or repaired permissively', (name) => {
   let findings: core.Finding[];
   try {
-    findings = core.read(data(name)).findings;
+    findings = read(data(name), name, false).findings;
   } catch (error) {
     if (!(error instanceof core.CGMLError)) {
       throw error;
@@ -103,7 +115,12 @@ test.each(NEGATIVE)('%s is reported, rejected or repaired permissively', (name) 
 });
 
 test.each(POSITIVE)('%s gives the same dump after write and a strict re-read', (name) => {
-  const document = core.read(data(name), { strict: true });
-  const again = core.read(core.write(document), { strict: true });
+  const document = read(data(name), name, true);
+  const again = read(core.write(document), name, true);
   expect(core.dump(again)).toBe(expected(name));
+});
+
+test.each(ARCHITECTURES)('%s is refused without the architecture option', (name) => {
+  const error = failure(() => core.read(data(name), { strict: true }));
+  expect([...cited(error.findings)]).toContain('CGML-ARCH-3.1-2');
 });

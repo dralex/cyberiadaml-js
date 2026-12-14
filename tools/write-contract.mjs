@@ -47,9 +47,10 @@ rmSync(target, { recursive: true, force: true });
 const json = (path) => JSON.parse(readFileSync(path, 'utf-8'));
 const fixtures = json(join(EXAMPLES, 'standard', 'manifest.json')).fixtures;
 const corpus = json(join(EXAMPLES, 'lapki', 'manifest.json')).documents;
+// the 2.0 interface reads state machines: the architectures (arch/) are left out
 const sources = [
   ...Object.keys(fixtures)
-    .filter((name) => fixtures[name].reject === undefined)
+    .filter((name) => fixtures[name].reject === undefined && !name.startsWith('arch/'))
     .map((name) => ['standard', name, true]),
   ...Object.keys(corpus)
     .filter((name) => corpus[name].status === 'valid')

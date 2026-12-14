@@ -1,0 +1,146 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: short
+meta:
+  param "description": "Прибор модуля 1: гнезда 5 В и 15 В, кнопки A и B, дисплей, запись в компьютер"
+  param "geometry": "short"
+  param "name": "Вольтметр-регистратор"
+  param "platform": "ArduinoUno"
+architecture:
+  element "R1":
+    name: "R1"
+    record "type": "resistor"
+    record "R": "22 kOhm"
+    geometry: rect 130.00 425.00 80.00 30.00
+    port "R1:1":
+      name: "1"
+    port "R1:2":
+      name: "2"
+  element "R2":
+    name: "R2"
+    record "type": "resistor"
+    record "R": "10 kOhm"
+    geometry: rect 245.00 480.00 30.00 80.00
+    port "R2:1":
+      name: "1"
+    port "R2:2":
+      name: "2"
+  element "buttonA":
+    name: "buttonA"
+    record "type": "button"
+    record "name": "Кнопка A"
+    geometry: rect 400.00 0.00 70.00 40.00
+    port "buttonA:1":
+      name: "1"
+    port "buttonA:2":
+      name: "2"
+  element "buttonB":
+    name: "buttonB"
+    record "type": "button"
+    record "name": "Кнопка B"
+    geometry: rect 500.00 0.00 70.00 40.00
+    port "buttonB:1":
+      name: "1"
+    port "buttonB:2":
+      name: "2"
+  element "display":
+    name: "display"
+    record "type": "lcd1602-i2c"
+    record "name": "Дисплей LCD 1602"
+    record "address": "0x27"
+    geometry: rect 900.00 300.00 140.00 80.00
+    port "display:GND":
+      name: "GND"
+    port "display:SCL":
+      name: "SCL"
+    port "display:SDA":
+      name: "SDA"
+    port "display:VCC":
+      name: "VCC"
+  element "in15":
+    name: "in15"
+    record "type": "pin"
+    record "name": "Вход 15 В"
+    geometry: rect 290.00 400.00 60.00 20.00
+    port "in15:1":
+      name: "1"
+  element "in5":
+    name: "in5"
+    record "type": "pin"
+    record "name": "Вход 5 В"
+    geometry: rect 240.00 300.00 60.00 20.00
+    port "in5:1":
+      name: "1"
+  junction "j0":
+    geometry: point 330.00 340.00
+  junction "j1":
+    geometry: point 260.00 440.00
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "pc":
+    name: "pc"
+    record "type": "pc"
+    record "name": "Компьютер"
+    record "description": "Журнал: строки порта в CSV"
+    geometry: rect 120.00 140.00 100.00 50.00
+    port "pc:USB":
+      name: "USB"
+  element "socket15":
+    name: "socket15"
+    record "type": "socket"
+    record "name": "Гнездо 15 В"
+    record "U_max": "16 V"
+    geometry: rect 0.00 420.00 90.00 40.00
+    port "socket15:plus":
+      name: "+"
+  element "socket5":
+    name: "socket5"
+    record "type": "socket"
+    record "name": "Гнездо 5 В"
+    record "U_max": "5 V"
+    geometry: rect 0.00 320.00 90.00 40.00
+    port "socket5:plus":
+      name: "+"
+  element "uno":
+    name: "uno"
+    record "type": "arduino-uno-r3"
+    record "name": "Прибор"
+    record "run": "instrument.graphml"
+    geometry: rect 360.00 80.00 480.00 200.00
+    port "uno:5V":
+      name: "5V"
+    port "uno:A0":
+      name: "A0"
+    port "uno:A1":
+      name: "A1"
+    port "uno:A4":
+      name: "A4"
+    port "uno:A5":
+      name: "A5"
+    port "uno:D2":
+      name: "D2"
+    port "uno:D3":
+      name: "D3"
+    port "uno:GND":
+      name: "GND"
+    port "uno:USB":
+      name: "USB"
+  connection "w5": "R1:2" -> "j1"
+  connection "w9": "R2:2" -> "uno:GND"
+  connection "w10": "buttonA:1" -> "uno:D2"
+  connection "w11": "buttonA:2" -> "uno:GND"
+  connection "w12": "buttonB:1" -> "uno:D3"
+  connection "w13": "buttonB:2" -> "uno:GND"
+  connection "w17": "display:GND" -> "uno:GND"
+  connection "w15": "display:SCL" -> "uno:A5"
+  connection "w14": "display:SDA" -> "uno:A4"
+  connection "w16": "display:VCC" -> "uno:5V"
+  connection "w3": "j0" -> "in5:1"
+  connection "w2": "j0" -> "uno:A0"
+  connection "w6": "j1" -> "R2:1"
+  connection "w8": "j1" -> "in15:1"
+  connection "w7": "j1" -> "uno:A1"
+  connection "w4": "socket15:plus" -> "R1:1"
+  connection "w1": "socket5:plus" -> "j0"
+  connection "d1": "uno:USB" -> "pc:USB"
+    record "label": "CSV"

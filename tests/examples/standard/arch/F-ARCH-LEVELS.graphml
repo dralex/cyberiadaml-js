@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ Levels
+
+platform/ ArduinoUno
+
+geometry/ short</data>
+  </node>
+  <node id="lScenario">
+    <data key="dName">Scenario</data>
+    <data key="dData">level/ scenario
+
+time/ 10 ms</data>
+    <data key="dGeometry"><rect x="0" y="0" width="600" height="200"/></data>
+    <graph id="lScenario:">
+      <node id="uno">
+        <data key="dName">uno</data>
+        <data key="dData">type/ arduino-uno-r3
+
+run/ blink.graphml</data>
+        <data key="dGeometry"><rect x="20" y="40" width="400" height="140"/></data>
+        <graph id="uno:">
+          <node id="uno:D7"><data key="dVertex">port</data><data key="dName">D7</data></node>
+          <node id="uno:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+          <node id="uno:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+        </graph>
+      </node>
+      <node id="j1"><data key="dVertex">junction</data><data key="dGeometry"><point x="500" y="100"/></data></node>
+    </graph>
+  </node>
+  <node id="lReaction">
+    <data key="dName">Reaction</data>
+    <data key="dData">level/ reaction
+
+time/ 1 ms</data>
+    <data key="dGeometry"><rect x="0" y="220" width="600" height="120"/></data>
+    <graph id="lReaction:">
+      <node id="ok">
+        <data key="dName">ok</data>
+        <data key="dData">type/ button
+
+name/ Start button</data>
+        <data key="dGeometry"><rect x="20" y="40" width="70" height="40"/></data>
+        <graph id="ok:">
+          <node id="ok:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+          <node id="ok:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+        </graph>
+      </node>
+      <node id="j2"><data key="dVertex">junction</data><data key="dGeometry"><point x="500" y="60"/></data></node>
+    </graph>
+  </node>
+  <node id="pc">
+    <data key="dName">pc</data>
+    <data key="dData">type/ pc</data>
+    <data key="dGeometry"><rect x="650" y="60" width="100" height="50"/></data>
+    <graph id="pc:">
+      <node id="pc:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+    </graph>
+  </node>
+  <edge id="w1" source="ok:1" target="j2"/>
+  <edge id="w2" source="j2" target="j1"/>
+  <edge id="w3" source="j1" target="uno:D7"/>
+  <edge id="w4" source="ok:2" target="uno:GND"/>
+  <edge id="d1" source="uno:USB" target="pc:USB"/>
+</graph>
+</graphml>

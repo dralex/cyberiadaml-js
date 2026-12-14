@@ -1,0 +1,167 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: short
+meta:
+  param "description": "Five keys, two LEDs, a 16x2 display and a speaker"
+  param "geometry": "short"
+  param "name": "The Game Timer Box"
+  param "platform": "ArduinoUno"
+architecture:
+  comment "cWiring" informal:
+    markup: "plain"
+    body: "A key joins its pin to 5 V; the pins are pulled down to the ground by the resistors of the box, the LEDs have their series resistors. The circuit is not published yet, so the resistors are not drawn."
+    geometry: rect 850.00 60.00 240.00 120.00
+  element "display":
+    name: "display"
+    record "type": "lcd1602-i2c"
+    record "address": "0x27"
+    geometry: rect 850.00 260.00 140.00 80.00
+    port "display:GND":
+      name: "GND"
+    port "display:SCL":
+      name: "SCL"
+    port "display:SDA":
+      name: "SDA"
+    port "display:VCC":
+      name: "VCC"
+  element "gnd":
+    name: "gnd"
+    record "type": "ground"
+    geometry: rect 40.00 420.00 40.00 30.00
+    port "gnd:1":
+      name: "1"
+  element "keyGreen":
+    name: "keyGreen"
+    record "type": "button"
+    record "name": "The green player's button"
+    geometry: rect 390.00 40.00 70.00 40.00
+    port "keyGreen:1":
+      name: "1"
+    port "keyGreen:2":
+      name: "2"
+  element "keyLeft":
+    name: "keyLeft"
+    record "type": "button"
+    record "name": "The left button"
+    geometry: rect 570.00 40.00 70.00 40.00
+    port "keyLeft:1":
+      name: "1"
+    port "keyLeft:2":
+      name: "2"
+  element "keyOk":
+    name: "keyOk"
+    record "type": "button"
+    record "name": "The OK button"
+    geometry: rect 480.00 40.00 70.00 40.00
+    port "keyOk:1":
+      name: "1"
+    port "keyOk:2":
+      name: "2"
+  element "keyRed":
+    name: "keyRed"
+    record "type": "button"
+    record "name": "The red player's button"
+    geometry: rect 300.00 40.00 70.00 40.00
+    port "keyRed:1":
+      name: "1"
+    port "keyRed:2":
+      name: "2"
+  element "keyRight":
+    name: "keyRight"
+    record "type": "button"
+    record "name": "The right button"
+    geometry: rect 660.00 40.00 70.00 40.00
+    port "keyRight:1":
+      name: "1"
+    port "keyRight:2":
+      name: "2"
+  element "ledGreen":
+    name: "ledGreen"
+    record "type": "led"
+    record "name": "The green player's LED"
+    record "color": "green"
+    geometry: rect 100.00 230.00 70.00 40.00
+    port "ledGreen:anode":
+      name: "anode"
+    port "ledGreen:cathode":
+      name: "cathode"
+  element "ledRed":
+    name: "ledRed"
+    record "type": "led"
+    record "name": "The red player's LED"
+    record "color": "red"
+    geometry: rect 100.00 160.00 70.00 40.00
+    port "ledRed:anode":
+      name: "anode"
+    port "ledRed:cathode":
+      name: "cathode"
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "speaker":
+    name: "speaker"
+    record "type": "speaker"
+    geometry: rect 100.00 320.00 90.00 60.00
+    port "speaker:GND":
+      name: "GND"
+    port "speaker:IN":
+      name: "IN"
+    port "speaker:VCC":
+      name: "VCC"
+  element "uno":
+    name: "uno"
+    record "type": "arduino-uno-r3"
+    record "name": "The box controller"
+    record "run": "diagrams/hsm-box.graphml"
+    geometry: rect 300.00 160.00 480.00 200.00
+    port "uno:A4":
+      name: "A4"
+    port "uno:A5":
+      name: "A5"
+    port "uno:D10":
+      name: "D10"
+    port "uno:D2":
+      name: "D2"
+    port "uno:D3":
+      name: "D3"
+    port "uno:D4":
+      name: "D4"
+    port "uno:D5":
+      name: "D5"
+    port "uno:D6":
+      name: "D6"
+    port "uno:D7":
+      name: "D7"
+    port "uno:D8":
+      name: "D8"
+    port "uno:D9":
+      name: "D9"
+  element "vcc":
+    name: "vcc"
+    record "type": "power"
+    record "voltage": "5 V"
+    geometry: rect 780.00 0.00 40.00 30.00
+    port "vcc:1":
+      name: "1"
+  connection "w18": "display:GND" -> "gnd:1"
+  connection "w16": "display:SCL" -> "uno:A5"
+  connection "w15": "display:SDA" -> "uno:A4"
+  connection "w17": "display:VCC" -> "vcc:1"
+  connection "w3": "keyGreen:1" -> "uno:D6"
+  connection "w4": "keyGreen:2" -> "vcc:1"
+  connection "w7": "keyLeft:1" -> "uno:D8"
+  connection "w8": "keyLeft:2" -> "vcc:1"
+  connection "w5": "keyOk:1" -> "uno:D7"
+  connection "w6": "keyOk:2" -> "vcc:1"
+  connection "w1": "keyRed:1" -> "uno:D5"
+  connection "w2": "keyRed:2" -> "vcc:1"
+  connection "w9": "keyRight:1" -> "uno:D9"
+  connection "w10": "keyRight:2" -> "vcc:1"
+  connection "w14": "ledGreen:cathode" -> "gnd:1"
+  connection "w12": "ledRed:cathode" -> "gnd:1"
+  connection "w21": "speaker:GND" -> "gnd:1"
+  connection "w20": "uno:D10" -> "speaker:VCC"
+  connection "w11": "uno:D2" -> "ledRed:anode"
+  connection "w19": "uno:D3" -> "speaker:IN"
+  connection "w13": "uno:D4" -> "ledGreen:anode"
+  comment-link "cWiring-keyOk": "cWiring" -> "keyOk" pivot ""
+  comment-link "cWiring-ledRed": "cWiring" -> "ledRed" pivot ""

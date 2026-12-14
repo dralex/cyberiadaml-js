@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<key id="dPivot" for="edge" attr.name="pivot" attr.type="string"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ The Game Timer Box
+
+platform/ ArduinoUno
+
+description/ Five keys, two LEDs, a 16x2 display and a speaker
+
+geometry/ short</data>
+  </node>
+  <node id="uno">
+    <data key="dName">uno</data>
+    <data key="dData">type/ arduino-uno-r3
+
+name/ The box controller
+
+run/ diagrams/hsm-box.graphml</data>
+    <data key="dGeometry"><rect x="300" y="160" width="480" height="200"/></data>
+    <graph id="uno:">
+      <node id="uno:D2"><data key="dVertex">port</data><data key="dName">D2</data></node>
+      <node id="uno:D3"><data key="dVertex">port</data><data key="dName">D3</data></node>
+      <node id="uno:D4"><data key="dVertex">port</data><data key="dName">D4</data></node>
+      <node id="uno:D5"><data key="dVertex">port</data><data key="dName">D5</data></node>
+      <node id="uno:D6"><data key="dVertex">port</data><data key="dName">D6</data></node>
+      <node id="uno:D7"><data key="dVertex">port</data><data key="dName">D7</data></node>
+      <node id="uno:D8"><data key="dVertex">port</data><data key="dName">D8</data></node>
+      <node id="uno:D9"><data key="dVertex">port</data><data key="dName">D9</data></node>
+      <node id="uno:D10"><data key="dVertex">port</data><data key="dName">D10</data></node>
+      <node id="uno:A4"><data key="dVertex">port</data><data key="dName">A4</data></node>
+      <node id="uno:A5"><data key="dVertex">port</data><data key="dName">A5</data></node>
+    </graph>
+  </node>
+  <node id="keyRed">
+    <data key="dName">keyRed</data>
+    <data key="dData">type/ button
+
+name/ The red player's button</data>
+    <data key="dGeometry"><rect x="300" y="40" width="70" height="40"/></data>
+    <graph id="keyRed:">
+      <node id="keyRed:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="keyRed:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="keyGreen">
+    <data key="dName">keyGreen</data>
+    <data key="dData">type/ button
+
+name/ The green player's button</data>
+    <data key="dGeometry"><rect x="390" y="40" width="70" height="40"/></data>
+    <graph id="keyGreen:">
+      <node id="keyGreen:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="keyGreen:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="keyOk">
+    <data key="dName">keyOk</data>
+    <data key="dData">type/ button
+
+name/ The OK button</data>
+    <data key="dGeometry"><rect x="480" y="40" width="70" height="40"/></data>
+    <graph id="keyOk:">
+      <node id="keyOk:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="keyOk:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="keyLeft">
+    <data key="dName">keyLeft</data>
+    <data key="dData">type/ button
+
+name/ The left button</data>
+    <data key="dGeometry"><rect x="570" y="40" width="70" height="40"/></data>
+    <graph id="keyLeft:">
+      <node id="keyLeft:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="keyLeft:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="keyRight">
+    <data key="dName">keyRight</data>
+    <data key="dData">type/ button
+
+name/ The right button</data>
+    <data key="dGeometry"><rect x="660" y="40" width="70" height="40"/></data>
+    <graph id="keyRight:">
+      <node id="keyRight:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="keyRight:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="ledRed">
+    <data key="dName">ledRed</data>
+    <data key="dData">type/ led
+
+name/ The red player's LED
+
+color/ red</data>
+    <data key="dGeometry"><rect x="100" y="160" width="70" height="40"/></data>
+    <graph id="ledRed:">
+      <node id="ledRed:anode"><data key="dVertex">port</data><data key="dName">anode</data></node>
+      <node id="ledRed:cathode"><data key="dVertex">port</data><data key="dName">cathode</data></node>
+    </graph>
+  </node>
+  <node id="ledGreen">
+    <data key="dName">ledGreen</data>
+    <data key="dData">type/ led
+
+name/ The green player's LED
+
+color/ green</data>
+    <data key="dGeometry"><rect x="100" y="230" width="70" height="40"/></data>
+    <graph id="ledGreen:">
+      <node id="ledGreen:anode"><data key="dVertex">port</data><data key="dName">anode</data></node>
+      <node id="ledGreen:cathode"><data key="dVertex">port</data><data key="dName">cathode</data></node>
+    </graph>
+  </node>
+  <node id="display">
+    <data key="dName">display</data>
+    <data key="dData">type/ lcd1602-i2c
+
+address/ 0x27</data>
+    <data key="dGeometry"><rect x="850" y="260" width="140" height="80"/></data>
+    <graph id="display:">
+      <node id="display:VCC"><data key="dVertex">port</data><data key="dName">VCC</data></node>
+      <node id="display:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+      <node id="display:SDA"><data key="dVertex">port</data><data key="dName">SDA</data></node>
+      <node id="display:SCL"><data key="dVertex">port</data><data key="dName">SCL</data></node>
+    </graph>
+  </node>
+  <node id="speaker">
+    <data key="dName">speaker</data>
+    <data key="dData">type/ speaker</data>
+    <data key="dGeometry"><rect x="100" y="320" width="90" height="60"/></data>
+    <graph id="speaker:">
+      <node id="speaker:IN"><data key="dVertex">port</data><data key="dName">IN</data></node>
+      <node id="speaker:VCC"><data key="dVertex">port</data><data key="dName">VCC</data></node>
+      <node id="speaker:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+    </graph>
+  </node>
+  <node id="vcc">
+    <data key="dName">vcc</data>
+    <data key="dData">type/ power
+
+voltage/ 5 V</data>
+    <data key="dGeometry"><rect x="780" y="0" width="40" height="30"/></data>
+    <graph id="vcc:">
+      <node id="vcc:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+    </graph>
+  </node>
+  <node id="gnd">
+    <data key="dName">gnd</data>
+    <data key="dData">type/ ground</data>
+    <data key="dGeometry"><rect x="40" y="420" width="40" height="30"/></data>
+    <graph id="gnd:">
+      <node id="gnd:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+    </graph>
+  </node>
+  <node id="cWiring">
+    <data key="dNote">informal</data>
+    <data key="dData">A key joins its pin to 5 V; the pins are pulled down to the ground by the resistors of the box, the LEDs have their series resistors. The circuit is not published yet, so the resistors are not drawn.</data>
+    <data key="dGeometry"><rect x="850" y="60" width="240" height="120"/></data>
+  </node>
+  <edge id="w1" source="keyRed:1" target="uno:D5"/>
+  <edge id="w2" source="keyRed:2" target="vcc:1"/>
+  <edge id="w3" source="keyGreen:1" target="uno:D6"/>
+  <edge id="w4" source="keyGreen:2" target="vcc:1"/>
+  <edge id="w5" source="keyOk:1" target="uno:D7"/>
+  <edge id="w6" source="keyOk:2" target="vcc:1"/>
+  <edge id="w7" source="keyLeft:1" target="uno:D8"/>
+  <edge id="w8" source="keyLeft:2" target="vcc:1"/>
+  <edge id="w9" source="keyRight:1" target="uno:D9"/>
+  <edge id="w10" source="keyRight:2" target="vcc:1"/>
+  <edge id="w11" source="uno:D2" target="ledRed:anode"/>
+  <edge id="w12" source="ledRed:cathode" target="gnd:1"/>
+  <edge id="w13" source="uno:D4" target="ledGreen:anode"/>
+  <edge id="w14" source="ledGreen:cathode" target="gnd:1"/>
+  <edge id="w15" source="display:SDA" target="uno:A4"/>
+  <edge id="w16" source="display:SCL" target="uno:A5"/>
+  <edge id="w17" source="display:VCC" target="vcc:1"/>
+  <edge id="w18" source="display:GND" target="gnd:1"/>
+  <edge id="w19" source="uno:D3" target="speaker:IN"/>
+  <edge id="w20" source="uno:D10" target="speaker:VCC"/>
+  <edge id="w21" source="speaker:GND" target="gnd:1"/>
+  <edge id="cWiring-keyOk" source="cWiring" target="keyOk"><data key="dPivot"/></edge>
+  <edge id="cWiring-ledRed" source="cWiring" target="ledRed"><data key="dPivot"/></edge>
+</graph>
+</graphml>

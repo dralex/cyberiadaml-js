@@ -1,0 +1,34 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: none
+meta:
+  param "name": "Base"
+  param "platform": "ArduinoUno"
+architecture:
+  element "R1":
+    name: "R1"
+    record "type": "resistor"
+    record "R": "10 kOhm"
+    geometry: rect 120.00 65.00 80.00 30.00
+    port "R1:1":
+      name: "1"
+    port "R1:2":
+      name: "2"
+  comment "cR1" formal:
+    name: "CGML_COMPONENT R1"
+    body: "type/ resistor"
+  junction "j1":
+    geometry: point 245.00 80.00
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "uno":
+    name: "uno"
+    record "type": "arduino-uno-r3"
+    geometry: rect 300.00 200.00 420.00 160.00
+    port "uno:A1":
+      name: "A1"
+    port "uno:GND":
+      name: "GND"
+  connection "w1": "R1:1" -> "j1"
+  connection "w3": "R1:2" -> "uno:GND"
+  connection "w2": "j1" -> "uno:A1"

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ Вольтметр-регистратор
+
+platform/ ArduinoUno
+
+description/ Прибор модуля 1: гнезда 5 В и 15 В, кнопки A и B, дисплей, запись в компьютер
+
+geometry/ short</data>
+  </node>
+  <node id="uno">
+    <data key="dName">uno</data>
+    <data key="dData">type/ arduino-uno-r3
+
+name/ Прибор
+
+run/ instrument.graphml</data>
+    <data key="dGeometry"><rect x="360" y="80" width="480" height="200"/></data>
+    <graph id="uno:">
+      <node id="uno:D2"><data key="dVertex">port</data><data key="dName">D2</data></node>
+      <node id="uno:D3"><data key="dVertex">port</data><data key="dName">D3</data></node>
+      <node id="uno:A0"><data key="dVertex">port</data><data key="dName">A0</data></node>
+      <node id="uno:A1"><data key="dVertex">port</data><data key="dName">A1</data></node>
+      <node id="uno:A4"><data key="dVertex">port</data><data key="dName">A4</data></node>
+      <node id="uno:A5"><data key="dVertex">port</data><data key="dName">A5</data></node>
+      <node id="uno:5V"><data key="dVertex">port</data><data key="dName">5V</data></node>
+      <node id="uno:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+      <node id="uno:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+    </graph>
+  </node>
+  <node id="socket5">
+    <data key="dName">socket5</data>
+    <data key="dData">type/ socket
+
+name/ Гнездо 5 В
+
+U_max/ 5 V</data>
+    <data key="dGeometry"><rect x="0" y="320" width="90" height="40"/></data>
+    <graph id="socket5:">
+      <node id="socket5:plus"><data key="dVertex">port</data><data key="dName">+</data></node>
+    </graph>
+  </node>
+  <node id="socket15">
+    <data key="dName">socket15</data>
+    <data key="dData">type/ socket
+
+name/ Гнездо 15 В
+
+U_max/ 16 V</data>
+    <data key="dGeometry"><rect x="0" y="420" width="90" height="40"/></data>
+    <graph id="socket15:">
+      <node id="socket15:plus"><data key="dVertex">port</data><data key="dName">+</data></node>
+    </graph>
+  </node>
+  <node id="R1">
+    <data key="dName">R1</data>
+    <data key="dData">type/ resistor
+
+R/ 22 kOhm</data>
+    <data key="dGeometry"><rect x="130" y="425" width="80" height="30"/></data>
+    <graph id="R1:">
+      <node id="R1:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="R1:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="R2">
+    <data key="dName">R2</data>
+    <data key="dData">type/ resistor
+
+R/ 10 kOhm</data>
+    <data key="dGeometry"><rect x="245" y="480" width="30" height="80"/></data>
+    <graph id="R2:">
+      <node id="R2:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="R2:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="in5">
+    <data key="dName">in5</data>
+    <data key="dData">type/ pin
+
+name/ Вход 5 В</data>
+    <data key="dGeometry"><rect x="240" y="300" width="60" height="20"/></data>
+    <graph id="in5:">
+      <node id="in5:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+    </graph>
+  </node>
+  <node id="in15">
+    <data key="dName">in15</data>
+    <data key="dData">type/ pin
+
+name/ Вход 15 В</data>
+    <data key="dGeometry"><rect x="290" y="400" width="60" height="20"/></data>
+    <graph id="in15:">
+      <node id="in15:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+    </graph>
+  </node>
+  <node id="buttonA">
+    <data key="dName">buttonA</data>
+    <data key="dData">type/ button
+
+name/ Кнопка A</data>
+    <data key="dGeometry"><rect x="400" y="0" width="70" height="40"/></data>
+    <graph id="buttonA:">
+      <node id="buttonA:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="buttonA:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="buttonB">
+    <data key="dName">buttonB</data>
+    <data key="dData">type/ button
+
+name/ Кнопка B</data>
+    <data key="dGeometry"><rect x="500" y="0" width="70" height="40"/></data>
+    <graph id="buttonB:">
+      <node id="buttonB:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="buttonB:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="display">
+    <data key="dName">display</data>
+    <data key="dData">type/ lcd1602-i2c
+
+name/ Дисплей LCD 1602
+
+address/ 0x27</data>
+    <data key="dGeometry"><rect x="900" y="300" width="140" height="80"/></data>
+    <graph id="display:">
+      <node id="display:VCC"><data key="dVertex">port</data><data key="dName">VCC</data></node>
+      <node id="display:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+      <node id="display:SDA"><data key="dVertex">port</data><data key="dName">SDA</data></node>
+      <node id="display:SCL"><data key="dVertex">port</data><data key="dName">SCL</data></node>
+    </graph>
+  </node>
+  <node id="pc">
+    <data key="dName">pc</data>
+    <data key="dData">type/ pc
+
+name/ Компьютер
+
+description/ Журнал: строки порта в CSV</data>
+    <data key="dGeometry"><rect x="120" y="140" width="100" height="50"/></data>
+    <graph id="pc:">
+      <node id="pc:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+    </graph>
+  </node>
+  <node id="j0"><data key="dVertex">junction</data><data key="dGeometry"><point x="330" y="340"/></data></node>
+  <node id="j1"><data key="dVertex">junction</data><data key="dGeometry"><point x="260" y="440"/></data></node>
+  <edge id="w1" source="socket5:plus" target="j0"/>
+  <edge id="w2" source="j0" target="uno:A0"/>
+  <edge id="w3" source="j0" target="in5:1"/>
+  <edge id="w4" source="socket15:plus" target="R1:1"/>
+  <edge id="w5" source="R1:2" target="j1"/>
+  <edge id="w6" source="j1" target="R2:1"/>
+  <edge id="w7" source="j1" target="uno:A1"/>
+  <edge id="w8" source="j1" target="in15:1"/>
+  <edge id="w9" source="R2:2" target="uno:GND"/>
+  <edge id="w10" source="buttonA:1" target="uno:D2"/>
+  <edge id="w11" source="buttonA:2" target="uno:GND"/>
+  <edge id="w12" source="buttonB:1" target="uno:D3"/>
+  <edge id="w13" source="buttonB:2" target="uno:GND"/>
+  <edge id="w14" source="display:SDA" target="uno:A4"/>
+  <edge id="w15" source="display:SCL" target="uno:A5"/>
+  <edge id="w16" source="display:VCC" target="uno:5V"/>
+  <edge id="w17" source="display:GND" target="uno:GND"/>
+  <edge id="d1" source="uno:USB" target="pc:USB"><data key="dData">label/ CSV</data></edge>
+</graph>
+</graphml>

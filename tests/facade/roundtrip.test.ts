@@ -33,8 +33,13 @@ const MANIFEST: Record<string, { reject?: string }> = JSON.parse(
 const CORPUS: Record<string, { status: string }> = JSON.parse(
   readFileSync(join(EXAMPLES, 'lapki', 'manifest.json'), 'utf-8'),
 ).documents;
+// the 2.0 interface reads state machines: an architecture is refused
+const ARCH_DIR = 'arch/';
 const POSITIVE = Object.keys(MANIFEST)
-  .filter((n) => MANIFEST[n].reject === undefined)
+  .filter((n) => MANIFEST[n].reject === undefined && !n.startsWith(ARCH_DIR))
+  .sort();
+const ARCHITECTURES = Object.keys(MANIFEST)
+  .filter((n) => MANIFEST[n].reject === undefined && n.startsWith(ARCH_DIR))
   .sort();
 const NEGATIVE = Object.keys(MANIFEST)
   .filter((n) => MANIFEST[n].reject !== undefined)
@@ -63,6 +68,10 @@ test.each(POSITIVE)('%s: read strictly, written, the expected dump', (name) => {
 
 test.each(NEGATIVE)('%s: rejected by the strict read', (name) => {
   expect(() => parseCGML(text('standard', name, '.graphml'), { strict: true })).toThrow(CGMLError);
+});
+
+test.each(ARCHITECTURES)('%s: the architecture is refused by parseCGML', (name) => {
+  expect(() => parseCGML(text('standard', name, '.graphml'))).toThrow(CGMLError);
 });
 
 // the documents the 2.0 interface reads as 1.x did, not as the core does
