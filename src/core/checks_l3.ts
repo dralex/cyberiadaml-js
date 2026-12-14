@@ -167,7 +167,7 @@ rule('gformat-value', 'CGML-5.4-2', 3, ERROR, `the gFormat value is "${FORMAT_VA
   if (doc.formatElem === null) {
     return;
   }
-  if ((doc.format ?? '').trim() !== FORMAT_VALUE) {
+  if (![FORMAT_VALUE, model.ARCH_FORMAT].includes((doc.format ?? '').trim())) {
     ctx.emit(
       'gformat-value',
       `the gFormat value is ${repr(doc.format)}, expected "${FORMAT_VALUE}"`,
@@ -313,7 +313,7 @@ rule(
 );
 
 rule('edgedefault', 'CGML-5.6-1', 3, WARNING, 'graphs carry edgedefault="directed"', (ctx) => {
-  for (const machine of ctx.doc.machines) {
+  for (const machine of [...ctx.doc.machines, ...ctx.doc.architectures]) {
     const value = machine.elem!.get('edgedefault');
     if (value !== 'directed') {
       ctx.emit(
@@ -363,6 +363,9 @@ rule(
   INFO,
   'edge ids follow the source-target or source-target#N template',
   (ctx) => {
+    if (ctx.doc.isArchitecture) {
+      return; // the connections of an architecture are w1, d1...
+    }
     for (const [kind, elem] of model.iterElements(ctx.doc.root!)) {
       if (kind !== 'edge') {
         continue;
@@ -449,7 +452,7 @@ declare(
 );
 
 rule('note-value', 'CGML-6.6-1', 3, ERROR, 'dNote values are informal or formal', (ctx) => {
-  for (const node of model.iterNodes(ctx.doc)) {
+  for (const node of model.iterAnyNodes(ctx.doc)) {
     if (node instanceof Comment && !NOTE_KINDS.includes((node.kind ?? '').trim())) {
       ctx.emit('note-value', `dNote value ${repr(node.kind)} is not admissible`, node.elem);
     }
@@ -497,7 +500,7 @@ rule(
   ERROR,
   'dMarkup appears on comments only, with a non-empty value',
   (ctx) => {
-    for (const node of model.iterNodes(ctx.doc)) {
+    for (const node of model.iterAnyNodes(ctx.doc)) {
       const markup = model.dataValue(node.elem!, 'dMarkup');
       if (markup === null) {
         continue;
@@ -536,7 +539,7 @@ rule(
 );
 
 rule('pivot-value', 'CGML-6.7-1', 3, ERROR, 'dPivot names dName, dData or is empty', (ctx) => {
-  for (const machine of ctx.doc.machines) {
+  for (const machine of model.iterLinkOwners(ctx.doc)) {
     for (const link of machine.links) {
       if (!PIVOT_VALUES.includes((link.pivot ?? '').trim())) {
         ctx.emit('pivot-value', `dPivot value ${repr(link.pivot)} is not admissible`, link.elem);
@@ -552,7 +555,7 @@ rule(
   ERROR,
   'a dName or dData link carries a non-empty dChunk',
   (ctx) => {
-    for (const machine of ctx.doc.machines) {
+    for (const machine of model.iterLinkOwners(ctx.doc)) {
       for (const link of machine.links) {
         if (['dName', 'dData'].includes((link.pivot ?? '').trim()) && !(link.chunk ?? '').trim()) {
           ctx.emit(
@@ -573,7 +576,7 @@ rule(
   ERROR,
   'a link to a subject aspect carries no dTargetPoint',
   (ctx) => {
-    for (const machine of ctx.doc.machines) {
+    for (const machine of model.iterLinkOwners(ctx.doc)) {
       for (const link of machine.links) {
         const targetPoint = model.dataValue(link.elem!, 'dTargetPoint');
         if (link.chunk !== null && targetPoint !== null) {
@@ -723,8 +726,8 @@ rule(
   'the standardVersion metadata parameter is "1.0"',
   (ctx) => {
     const doc = ctx.doc;
-    if (doc.metaComment === null) {
-      return;
+    if (doc.metaComment === null || doc.isArchitecture) {
+      return; // an architecture has no standardVersion/
     }
     const value = doc.param('standardVersion');
     if (value === null) {

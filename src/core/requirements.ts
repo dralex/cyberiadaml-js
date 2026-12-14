@@ -29,6 +29,7 @@ export const EXT_COMPLETENESS = 'EXT-COMPLETENESS';
 export const EXT_DISPLAY = 'EXT-DISPLAY';
 export const EXT_PLATFORM = 'EXT-PLATFORM';
 export const EXT_FA = 'EXT-FA';
+export const EXT_ARCH = 'EXT-ARCH';
 
 // which part of the suite can check the requirement: a document (validator), the
 // implementation behaviour (integration), produced documents alone (write-only)
@@ -257,6 +258,35 @@ export const REQUIREMENTS: Map<string, Req> = new Map([
   ['CGML-FA-4-3', req(MUST, 'RWX', EXT_FA, VALIDATOR)],
   ['CGML-FA-4-4', req(MAY, 'RW', EXT_FA, INTEGRATION)],
   ['CGML-FA-2.4-1', req(MAY, 'X', EXT_FA, INTEGRATION)],
+  // EXT-ARCH: the architecture dialect (testing spec 2.10), the clause numbers are those of
+  // docs/ARCH-extension.md
+  ['CGML-ARCH-3.1-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-3.1-2', req(MUST, 'RW', EXT_ARCH, INTEGRATION)],
+  ['CGML-ARCH-3.1-3', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-3.2-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-3.2-2', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-3.2-3', req(SHOULD, 'W', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-3.3-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-3.3-2', req(SHOULD, 'RW', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-4.1-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-4.1-2', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-4.1-3', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-4.1-4', req(MUST, 'RW', EXT_ARCH, INTEGRATION)],
+  ['CGML-ARCH-5-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-5.1-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-5.1-2', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-5.1-3', req(SHOULD, 'W', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-5.2-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-6-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-6-2', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-6-3', req(MAY, 'RW', EXT_ARCH, INTEGRATION)],
+  ['CGML-ARCH-8-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-9-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-9-2', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-9-3', req(MUST, 'RW', EXT_ARCH, INTEGRATION)],
+  ['CGML-ARCH-10-1', req(MAY, 'RW', EXT_ARCH, INTEGRATION)],
+  ['CGML-ARCH-11-1', req(MUST, 'RWX', EXT_ARCH, VALIDATOR)],
+  ['CGML-ARCH-11-2', req(SHOULD, 'RW', EXT_ARCH, VALIDATOR)],
 ]);
 
 // the informative Lapki dialect (CyberiadaML-GraphML-1.0-LAPKI-DIALECT.md):

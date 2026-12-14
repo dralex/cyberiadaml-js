@@ -21,14 +21,21 @@
  * ----------------------------------------------------------------------------- */
 
 import { Block } from './actions';
+import { Param } from './meta';
 import {
   AnyNode,
+  ArchNode,
   Comment,
   CommentLink,
+  Connection,
   Document,
+  Element,
   Geometry,
+  Junction,
+  Level,
   META_NAME,
   Point,
+  Port,
   Rect,
   Region,
   State,
@@ -236,6 +243,81 @@ function putTransition(out: Writer, depth: number, transition: Transition): void
   }
 }
 
+function putRecords(out: Writer, depth: number, records: Param[]): void {
+  for (const rec of records) {
+    out.put(depth, `record ${quote(rec.name)}: ${quote(rec.value)}`);
+  }
+}
+
+/** Put the levels in their order (CGML-ARCH-9-3), then the rest by id. */
+function putArchChildren(
+  out: Writer,
+  depth: number,
+  document: Document,
+  children: ArchNode[],
+): void {
+  for (const child of children) {
+    if (child instanceof Level) {
+      putArchNode(out, depth, document, child);
+    }
+  }
+  for (const child of sorted(children.filter((c) => !(c instanceof Level)))) {
+    putArchNode(out, depth, document, child);
+  }
+}
+
+function putArchNode(out: Writer, depth: number, document: Document, node: ArchNode): void {
+  const quoted = quote(node.id ?? '');
+  if (node instanceof Port || node instanceof Junction) {
+    out.put(depth, `${(node.kind ?? '').trim()} ${quoted}:`);
+    putCommon(out, depth + 1, node);
+    putTrailer(out, depth + 1, node);
+  } else if (node instanceof Element) {
+    const level = node instanceof Level;
+    out.put(depth, `${level ? 'level' : 'element'} ${quoted}:`);
+    putCommon(out, depth + 1, node);
+    putRecords(out, depth + 1, node.records);
+    putTrailer(out, depth + 1, node);
+    if (node instanceof Level) {
+      putArchChildren(out, depth + 1, document, node.children);
+    } else {
+      for (const port of sorted(node.ports)) {
+        putArchNode(out, depth + 1, document, port);
+      }
+    }
+  } else {
+    putNode(out, depth, document, node);
+  }
+}
+
+function putEdgeGeometry(out: Writer, depth: number, edge: Connection): void {
+  if (edge.polyline.length) {
+    out.put(depth, `polyline: ${edge.polyline.map(geometryText).join(' ')}`);
+  }
+  if (edge.sourcePoint !== null) {
+    out.put(depth, `source-point: ${geometryText(edge.sourcePoint)}`);
+  }
+  if (edge.targetPoint !== null) {
+    out.put(depth, `target-point: ${geometryText(edge.targetPoint)}`);
+  }
+  if (edge.labelGeometry !== null) {
+    out.put(depth, `label-geometry: ${geometryText(edge.labelGeometry)}`);
+  }
+  if (edge.color) {
+    out.put(depth, `color: ${quote(edge.color)}`);
+  }
+}
+
+function putConnection(out: Writer, depth: number, connection: Connection): void {
+  out.put(
+    depth,
+    `connection ${quote(connection.id ?? '')}: ${quote(connection.source ?? '')} -> ` +
+      quote(connection.target ?? ''),
+  );
+  putRecords(out, depth + 1, connection.records);
+  putEdgeGeometry(out, depth + 1, connection);
+}
+
 function putLink(out: Writer, depth: number, link: CommentLink): void {
   let line =
     `comment-link ${quote(link.id ?? '')}: ${quote(link.source ?? '')} -> ` +
@@ -260,8 +342,10 @@ export function render(document: Document): string {
   const out = new Writer();
   out.put(0, `format: ${quote(document.format ?? '')}`);
   out.put(0, `geometry-mode: ${document.geometryMode}`);
-  out.put(0, `transition-order: ${document.transitionOrder()}`);
-  out.put(0, `event-propagation: ${document.eventPropagation()}`);
+  if (!document.isArchitecture) {
+    out.put(0, `transition-order: ${document.transitionOrder()}`);
+    out.put(0, `event-propagation: ${document.eventPropagation()}`);
+  }
   if (document.metaParams.length) {
     out.put(0, 'meta:');
     const params = [...document.metaParams].sort(
@@ -271,6 +355,16 @@ export function render(document: Document): string {
     );
     for (const par of params) {
       out.put(1, `param ${quote(par.name)}: ${quote(par.value)}`);
+    }
+  }
+  for (const arch of document.architectures) {
+    out.put(0, 'architecture:');
+    putArchChildren(out, 1, document, arch.children);
+    for (const connection of sortedEdges(arch.connections)) {
+      putConnection(out, 1, connection);
+    }
+    for (const link of sortedEdges(arch.links)) {
+      putLink(out, 1, link);
     }
   }
   for (const machine of sorted(document.machines)) {

@@ -10,8 +10,8 @@ The exports of `@kruzhok-team/cyberiadaml-js` 2.0. The changes from 1.x are summ
 * `CGMLParseOptions` - `strict?: boolean` (default `false`): no dialect repairs, any ERROR
   finding throws.
 
-`parseCGML` reads state machines: an architecture document (specified) throws `CGMLError`; it
-is read by `core.read` with the `architecture` option.
+`parseCGML` reads state machines: an architecture document throws `CGMLError`; it is read by
+`core.read` with the `architecture` option.
 
 ## Writing
 
@@ -56,15 +56,15 @@ names in camelCase.
 * `core.read(data: string | Uint8Array, options?: { strict?: boolean, architecture?: boolean }):
   core.Document` - reads a document. Strict: no dialect repairs, any ERROR finding throws.
   Permissive (default): dialect repairs, only fatal findings throw. Throws `core.CGMLError`. An
-  architecture document (specified) is read only with `architecture: true`; without it the read
-  throws, naming the architecture (`CGML-ARCH-3.1-2`).
+  architecture document (`core.FORMAT_ARCHITECTURE`) is read only with `architecture: true`;
+  without it the read throws, naming the architecture (`CGML-ARCH-3.1-2`).
 * `core.write(document: core.Document): string` - writes a standard document, an architecture
-  in its dialect; throws
-  `core.CGMLError` when the result breaks a MUST rule (the output is read back strictly).
+  in its dialect; throws `core.CGMLError` when the result breaks a MUST rule (the output is read
+  back strictly), so a draft architecture is not written.
 * `core.dump(document: core.Document): string` - the canonical dump of the validator
   specification §7.
-* `core.FORMAT_STANDARD`, `core.FORMAT_LAPKI`, `core.FORMAT_ARCHITECTURE` (specified);
-  `core.ERROR`, `core.WARNING`, `core.INFO`.
+* `core.FORMAT_STANDARD`, `core.FORMAT_LAPKI`, `core.FORMAT_ARCHITECTURE`; `core.ERROR`,
+  `core.WARNING`, `core.INFO`.
 * `core.CGMLError extends Error` - `findings: core.Finding[]`; `core.Finding` - `rule`, `req`,
   `layer`, `severity`, `message`, `line?`, `column?`, `path?`.
 
@@ -88,17 +88,23 @@ Model classes (`instanceof` tells the node kinds apart); every element has `id`,
   `value`, `line`; `KeyDecl` - `id`, `forKind`, `attrName`, `attrType`; `Extension` - `key`,
   `text`, `elem`; `Point`, `Rect`.
 
-The architecture model (specified), as `cyberiadaml_py.core` and the validator specification §9:
-a `Document` with `isArchitecture` has no machines and one `architecture`:
+The architecture model, as `cyberiadaml_py.core` and the validator specification §9: a
+`Document` with `isArchitecture` has no machines and one `architecture`:
 
-* `Architecture` - `id` (the root graph), `children` (`Element` | `Level` | `Junction` |
-  `Comment`), `connections`, `links`;
+* `Architecture` - `id` (the root graph), `geometry`, `children` (`Element` | `Level` |
+  `Junction` | `Comment`, the document order), `connections`, `links`;
 * `Element` - `name` (the id of the instance), `records: Param[]` (`type/` first), `geometry`,
   `color`, `ports: Port[]`; `record(name)`;
 * `Port` - `name`, `geometry`; `Junction` - `geometry`;
 * `Level` - `name`, `records` (`level/`, `time/`), `geometry`, `children`;
 * `Connection` - `source`, `target`, `records` (`label/`), `polyline`, `sourcePoint`,
   `targetPoint`, `labelGeometry`, `color`.
+
+The records keep the document order and the text, the names no library knows included; the
+writer keeps the body text (`data`) as read and writes the records of a model built without one
+as `name/ value` chunks. `Document.architecture` is the root graph, `Document.label` is
+`core.FORMAT_ARCHITECTURE`. The EXT-ARCH rules (`checks_arch.ts`, the `CGML-ARCH-*`
+requirements) run on an architecture only; the findings are those of any document.
 
 ## Types
 

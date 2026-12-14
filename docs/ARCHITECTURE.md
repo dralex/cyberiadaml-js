@@ -77,11 +77,11 @@ The document label is `Cyberiada-GraphML-1.0`, or `Cyberiada-GraphML-Lapki` when
 repair fired or the metadata has `lapkiVisual`; the ids the dialect pass gives (D-7f, D-7a) map
 back to the ids as written in `Document.originalIds`.
 
-An architecture (`Cyberiada-GraphML-Architecture-1.0`, specified, the validator specification §9)
-is read only with `core.read(text, { architecture: true })`, through the same layers: the tag
-tree of the dialect, the architecture model, the rules of `checks_arch.ts` in place of those of
-the state machines; no dialect pass. Without the option, and always in `parseCGML`, it is a
-fatal finding naming the architecture.
+An architecture (`Cyberiada-GraphML-Architecture-1.0`, the validator specification §9) is read
+only with `core.read(text, { architecture: true })`, through the same layers: the tag tree of the
+dialect, the architecture model, the rules of `checks_arch.ts` in place of those of the state
+machines; no dialect pass. Without the option, and always in `parseCGML`, it is a fatal finding
+naming the architecture.
 
 ## The core model
 
@@ -89,9 +89,9 @@ The model of `cgmlval` with the reader's additions, field names in camelCase: `D
 `StateMachine`, `Region`, `State`, `SubmachineState`, `Vertex`, `Comment`, `Transition`,
 `CommentLink`, `Block`, `Param`, `KeyDecl`, `Extension`, `Point`, `Rect` (see `API.md`). Every
 element keeps its source element, parent, line and the `data` items of non-standard keys
-(`extensions`); geometry and text are kept as read, nothing is invented. An architecture
-(specified) adds `Architecture`, `Element`, `Port`, `Junction`, `Level` and `Connection`, with
-the bodies as ordered `Param` records.
+(`extensions`); geometry and text are kept as read, nothing is invented. An architecture adds
+`Architecture`, `Element`, `Port`, `Junction`, `Level` and `Connection`, with the bodies as
+ordered `Param` records.
 
 ## The 2.0 interface
 
@@ -170,10 +170,10 @@ Writing (`facade/write.ts`):
   way D-7f and D-7a read them;
 - a parent that is not a state is refused with `CGMLError`.
 
-An architecture is written in its dialect (specified), as `cyberiadaml_py.core` writes it:
-its `gFormat`, one root graph with the metadata node first, the nodes in their order, the ports
-in the nested graph of their element, the records as `name/ value` chunks, the edges as one
-block at the end; the output is read back strictly with the `architecture` option.
+An architecture is written in its dialect, as `cyberiadaml_py.core` writes it: its `gFormat`,
+one root graph with the metadata node first, the nodes in their order, the ports in the nested
+graph of their element, the records as `name/ value` chunks, the edges as one block at the end;
+the output is read back strictly with the `architecture` option.
 
 ## Code layout
 
@@ -184,6 +184,7 @@ src/
     index.ts          read(), write(), dump(), CGMLError, the model types
     xml.ts            L1 — the non-namespace XML reader with positions
     dialect.ts tagtree.ts model.ts checks_l3.ts checks_l4.ts
+    checks_fa.ts alphabet.ts checks_arch.ts
     actions.ts meta.ts keys.ts findings.ts rules.ts requirements.ts
     reader.ts writer.ts dump.ts
   facade/             the 2.0 interface

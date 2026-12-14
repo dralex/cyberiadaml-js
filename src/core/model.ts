@@ -30,6 +30,10 @@ import { XElement } from './xml';
 export const META_NAME = 'CGML_META';
 export const COMPONENT_NAME = 'CGML_COMPONENT';
 export const FA_TYPE = 'fa'; // the type parameter of an FA document
+export const ARCH_FORMAT = 'Cyberiada-GraphML-Architecture-1.0'; // EXT-ARCH
+export const PORT = 'port';
+export const JUNCTION = 'junction';
+export const LEVEL_RECORD = 'level';
 
 export const GEOMETRY_MODES = ['none', 'short', 'full'];
 
@@ -222,6 +226,78 @@ export class CommentLink {
   }
 }
 
+/** An element of an architecture: dName is its id, the body its records. */
+export class Element extends Node {
+  data: string | null = null;
+  records: Param[] = []; // document order
+  recordErrors: Array<[number, string]> = [];
+  graphs: XElement[] = []; // the nested graph elements
+  ports: ArchNode[] = []; // the nested graph nodes
+
+  constructor(id: string | null, elem: XElement | null, init: Partial<Element> = {}) {
+    super(id, elem);
+    Object.assign(this, init);
+  }
+
+  /** The value of the first record of the name, or null. */
+  record(name: string): string | null {
+    for (const rec of this.records) {
+      if (rec.name === name) {
+        return rec.value;
+      }
+    }
+    return null;
+  }
+}
+
+/** A level of an architecture: an element-like node with level/ first. */
+export class Level extends Element {
+  children: ArchNode[] = [];
+
+  constructor(id: string | null, elem: XElement | null, init: Partial<Level> = {}) {
+    super(id, elem);
+    Object.assign(this, init);
+  }
+}
+
+/** A port on the border of an element. */
+export class Port extends Vertex {}
+
+/** A junction of the connections. */
+export class Junction extends Vertex {}
+
+export type ArchNode = Element | Vertex | Comment;
+
+/** A connection of two ports or junctions; the records are label/. */
+export class Connection extends Transition {
+  records: Param[] = [];
+  recordErrors: Array<[number, string]> = [];
+
+  constructor(id: string | null, elem: XElement | null, init: Partial<Connection> = {}) {
+    super(id, elem);
+    Object.assign(this, init);
+  }
+}
+
+/** The root graph of an architecture document. */
+export class Architecture {
+  name: string | null = null; // must stay null (CGML-ARCH-3.2-1)
+  geometry: Geometry = null;
+  children: ArchNode[] = [];
+  connections: Connection[] = [];
+  links: CommentLink[] = [];
+  line: number | null = null;
+  extensions: Extension[] = [];
+
+  constructor(
+    public id: string | null,
+    public elem: XElement | null,
+    init: Partial<Architecture> = {},
+  ) {
+    Object.assign(this, init);
+  }
+}
+
 /** A top-level state machine graph. */
 export class StateMachine {
   name: string | null = null;
@@ -256,6 +332,8 @@ export class Document {
   metaErrors: Array<[number, string]> = [];
   geometryMode = 'none';
   isFa = false; // the metadata parameter type is fa
+  isArchitecture = false; // gFormat is ARCH_FORMAT
+  architectures: Architecture[] = []; // the root graphs
   // the reader's additions: the format label, the findings, the top-level graphs the dialect
   // pass took out (D-9) and the ids it gave (D-7f, D-7a) -> the ids as written
   label = 'Cyberiada-GraphML-1.0';
@@ -268,6 +346,11 @@ export class Document {
     init: Partial<Document> = {},
   ) {
     Object.assign(this, init);
+  }
+
+  /** The root graph of an architecture, or null. */
+  get architecture(): Architecture | null {
+    return this.architectures.length ? this.architectures[0] : null;
   }
 
   /** The id of the metadata node, or null. */
@@ -353,6 +436,38 @@ export function* iterMachineNodes(machine: StateMachine): Generator<AnyNode> {
 export function* iterNodes(document: Document): Generator<AnyNode> {
   for (const machine of document.machines) {
     yield* iterMachineNodes(machine);
+  }
+}
+
+/** All node model objects of an architecture or a level, ports included. */
+export function* iterArchNodes(container: Architecture | Level): Generator<ArchNode> {
+  for (const child of container.children) {
+    yield child;
+    if (child instanceof Level) {
+      yield* iterArchNodes(child);
+    } else if (child instanceof Element) {
+      for (const port of child.ports) {
+        yield port;
+      }
+    }
+  }
+}
+
+/** The nodes of the state machines and of the architectures. */
+export function* iterAnyNodes(document: Document): Generator<AnyNode | ArchNode> {
+  yield* iterNodes(document);
+  for (const arch of document.architectures) {
+    yield* iterArchNodes(arch);
+  }
+}
+
+/** The link containers: the machines and the architectures. */
+export function* iterLinkOwners(document: Document): Generator<StateMachine | Architecture> {
+  for (const machine of document.machines) {
+    yield machine;
+  }
+  for (const arch of document.architectures) {
+    yield arch;
   }
 }
 
@@ -514,6 +629,77 @@ function buildEdge(edge: XElement): Transition | CommentLink {
   });
 }
 
+function buildArchNode(node: XElement): ArchNode {
+  const keys = dataItems(node).map(([k]) => k);
+  const id = node.get('id');
+  if (keys.includes('dNote')) {
+    return new Comment(id, node, {
+      ...nodeCommon(node),
+      kind: dataValue(node, 'dNote'),
+      body: dataValue(node, 'dData'),
+      markup: dataValue(node, 'dMarkup'),
+    });
+  }
+  if (keys.includes('dVertex')) {
+    const kind = dataValue(node, 'dVertex');
+    const marker = (kind ?? '').trim();
+    const cls = marker === PORT ? Port : marker === JUNCTION ? Junction : Vertex;
+    return new cls(id, node, { ...nodeCommon(node), kind });
+  }
+  const text = dataValue(node, 'dData');
+  const [records, errors] = meta.parse(text);
+  const graphs = node.children.filter((g) => g.tag === 'graph');
+  const common = {
+    ...nodeCommon(node),
+    data: text,
+    records,
+    recordErrors: errors,
+    graphs,
+  };
+  const nested = graphs.flatMap((g) =>
+    g.children.filter((n) => n.tag === 'node').map(buildArchNode),
+  );
+  if (records.length && records[0].name === LEVEL_RECORD) {
+    return new Level(id, node, { ...common, children: nested });
+  }
+  return new Element(id, node, { ...common, ports: nested });
+}
+
+function buildArchEdge(edge: XElement): Connection | CommentLink {
+  const built = buildEdge(edge);
+  if (built instanceof CommentLink) {
+    return built;
+  }
+  const [records, errors] = meta.parse(built.data);
+  return new Connection(built.id, built.elem, {
+    ...built,
+    blocks: [],
+    blockErrors: [],
+    records,
+    recordErrors: errors,
+  });
+}
+
+function buildArchitecture(graph: XElement): Architecture {
+  const arch = new Architecture(graph.get('id'), graph, {
+    name: dataValue(graph, 'dName'),
+    geometry: geometry(graph),
+  });
+  for (const child of graph.children) {
+    if (child.tag === 'node') {
+      arch.children.push(buildArchNode(child));
+    } else if (child.tag === 'edge') {
+      const built = buildArchEdge(child);
+      if (built instanceof CommentLink) {
+        arch.links.push(built);
+      } else {
+        arch.connections.push(built);
+      }
+    }
+  }
+  return arch;
+}
+
 function buildMachine(graph: XElement): StateMachine {
   const machine = new StateMachine(graph.get('id'), graph, {
     name: dataValue(graph, 'dName'),
@@ -537,10 +723,11 @@ function buildMachine(graph: XElement): StateMachine {
 }
 
 function findMeta(document: Document): void {
-  if (!document.machines.length) {
+  const owners = document.architectures.length ? document.architectures : document.machines;
+  if (!owners.length) {
     return;
   }
-  for (const child of document.machines[0].children) {
+  for (const child of owners[0].children) {
     if (child instanceof Comment && child.kind === 'formal' && child.name === META_NAME) {
       document.metaComment = child;
       [document.metaParams, document.metaErrors] = meta.parse(child.body);
@@ -569,12 +756,17 @@ export function build(root: XElement): Document {
         ),
       );
     } else if (child.tag === 'graph') {
-      document.machines.push(buildMachine(child));
+      if ((document.format ?? '').trim() === ARCH_FORMAT) {
+        document.architectures.push(buildArchitecture(child));
+      } else {
+        document.machines.push(buildMachine(child));
+      }
     }
   }
+  document.isArchitecture = (document.format ?? '').trim() === ARCH_FORMAT;
   findMeta(document);
   const mode = document.param('geometry');
   document.geometryMode = mode !== null && GEOMETRY_MODES.includes(mode) ? mode : 'none';
-  document.isFa = (document.param('type') ?? '').trim() === FA_TYPE;
+  document.isFa = !document.isArchitecture && (document.param('type') ?? '').trim() === FA_TYPE;
   return document;
 }

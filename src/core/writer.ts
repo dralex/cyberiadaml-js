@@ -25,12 +25,18 @@ import { binding, STANDARD_BINDINGS, UNTYPED_KEYS } from './keys';
 import { Param } from './meta';
 import {
   AnyNode,
+  ARCH_FORMAT,
+  Architecture,
+  ArchNode,
   Comment,
   CommentLink,
+  Connection,
   Document,
+  Element,
   Extension,
   Geometry,
   KeyDecl,
+  Level,
   META_NAME,
   Point,
   Rect,
@@ -49,6 +55,7 @@ const DECLARATION = '<?xml version="1.0" encoding="utf-8"?>\n';
 const INDENT = '  ';
 const META_ID = 'nMeta';
 const REGION_SUFFIX = '::region';
+const NESTED_SUFFIX = ':'; // the nested graph of an architecture node
 // the characters of Python's str.isspace()
 // eslint-disable-next-line no-control-regex
 const BLANK = /^[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
@@ -339,8 +346,12 @@ class Writer {
         this.data(elem, 'edge', 'dChunk', edge.chunk);
       }
     } else {
-      if (edge.data !== null) {
-        this.data(elem, 'edge', 'dData', edge.data);
+      let text = edge.data;
+      if (text === null && edge instanceof Connection && edge.records.length) {
+        text = parameters(edge.records);
+      }
+      if (text !== null) {
+        this.data(elem, 'edge', 'dData', text);
       }
       this.geometry(elem, 'edge', 'dLabelGeometry', edge.labelGeometry);
     }
@@ -384,8 +395,67 @@ class Writer {
     }
   }
 
+  archNode(parent: XElement, node: ArchNode): void {
+    if (!(node instanceof Element)) {
+      this.node(parent, node);
+      return;
+    }
+    const elem = sub(parent, 'node', { id: node.id ?? '' });
+    if (node.name !== null) {
+      this.data(elem, 'node', 'dName', node.name);
+    }
+    let text = node.data;
+    if (text === null && node.records.length) {
+      text = parameters(node.records);
+    }
+    if (text !== null) {
+      this.data(elem, 'node', 'dData', text);
+    }
+    this.geometry(elem, 'node', 'dGeometry', node.geometry);
+    if (node.color !== null) {
+      this.data(elem, 'node', 'dColor', node.color);
+    }
+    this.extensions(elem, 'node', node);
+    const nested = node instanceof Level ? node.children : node.ports;
+    if (nested.length || node.graphs.length) {
+      const graph = sub(elem, 'graph', {
+        id: node.graphs.length ? node.graphs[0].get('id') ?? '' : (node.id ?? '') + NESTED_SUFFIX,
+      });
+      for (const child of nested) {
+        this.archNode(graph, child);
+      }
+    }
+  }
+
+  architecture(root: XElement, arch: Architecture): void {
+    // the metadata node first, the connections and the links last
+    const graph = sub(root, 'graph', { id: arch.id ?? '', edgedefault: 'directed' });
+    if (arch.name !== null) {
+      this.data(graph, 'graph', 'dName', arch.name);
+    }
+    this.geometry(graph, 'graph', 'dGeometry', arch.geometry);
+    this.extensions(graph, 'graph', arch);
+    const meta = this.document.metaComment;
+    const children: ArchNode[] = [...arch.children];
+    if (meta !== null && children.includes(meta)) {
+      children.splice(children.indexOf(meta), 1);
+      children.unshift(meta);
+    } else if (meta === null && this.document.metaParams.length) {
+      children.unshift(this.metaNode());
+    }
+    for (const child of children) {
+      this.archNode(graph, child);
+    }
+    for (const edge of [...arch.connections, ...arch.links]) {
+      this.edge(graph, edge);
+    }
+  }
+
   metaNode(): Comment {
-    const taken = new Set(this.document.machines.flatMap((m) => m.children.map((n) => n.id)));
+    const owners: Array<StateMachine | Architecture> = this.document.architectures.length
+      ? this.document.architectures
+      : this.document.machines;
+    const taken = new Set(owners.flatMap((m) => m.children.map((n) => n.id)));
     return new Comment(free(META_ID, taken), null, {
       name: META_NAME,
       kind: 'formal',
@@ -395,9 +465,14 @@ class Writer {
 
   write(): string {
     const root = new XElement('graphml', { xmlns: GRAPHML_NS });
-    sub(root, 'data', { key: 'gFormat' }).text = FORMAT_VALUE;
+    sub(root, 'data', { key: 'gFormat' }).text = this.document.isArchitecture
+      ? ARCH_FORMAT
+      : FORMAT_VALUE;
     this.use('gFormat', 'graphml');
     const graphs = new XElement('graphs');
+    for (const arch of this.document.architectures) {
+      this.architecture(graphs, arch);
+    }
     this.document.machines.forEach((machine, index) => this.machine(graphs, machine, index === 0));
     this.keys(root);
     root.children.push(...graphs.children);
@@ -420,9 +495,13 @@ export function render(document: Document): string {
   return new Writer(document).write();
 }
 
-/** Write a standard document; throw CGMLError on a MUST violation. */
+/**
+ * Write a standard document or an architecture in its dialect.
+ *
+ * Throw CGMLError on a MUST violation.
+ */
 export function write(document: Document): string {
   const text = render(document);
-  read(text, { strict: true });
+  read(text, { strict: true, architecture: document.isArchitecture });
   return text;
 }

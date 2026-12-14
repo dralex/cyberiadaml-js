@@ -23,6 +23,7 @@
 import { WARNING } from './findings';
 import * as meta from './meta';
 import { Param } from './meta';
+import { ARCH_FORMAT } from './model';
 import { Context, declare } from './rules';
 import { pyFloat, repr } from './util';
 import { XElement } from './xml';
@@ -579,6 +580,14 @@ export function apply(ctx: Context, dialect: string = LAPKI): Result {
   const root = ctx.parsed!.root;
   if (root.tag !== 'graphml') {
     return result;
+  }
+  if (
+    root.children.some(
+      (c) =>
+        c.tag === 'data' && c.get('key') === 'gFormat' && (c.text ?? '').trim() === ARCH_FORMAT,
+    )
+  ) {
+    return result; // a state machine dialect: no architecture repairs
   }
   const before = ctx.report.findings.length;
   repairFormat(ctx, root);

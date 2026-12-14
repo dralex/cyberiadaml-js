@@ -3,6 +3,13 @@
 ## Version 2.1.0 (unreleased)
 
 Added:
+- the architecture documents in the core (`Cyberiada-GraphML-Architecture-1.0`, EXT-ARCH), as
+  `cyberiadaml_py.core` reads them: `core.read(data, {architecture: true})` (without it an
+  architecture is refused, `CGML-ARCH-3.1-2`, and `parseCGML` refuses it), the model
+  (`Architecture`, `Element`, `Level`, `Port`, `Junction`, `Connection`, the records), the
+  EXT-ARCH rules (`checks_arch.ts`), the dump and the writer of the dialect;
+  `core.FORMAT_ARCHITECTURE`; the standard examples re-synced at compat-tests 21db461 (the
+  `arch/` examples and the `X-ARCH-*` negatives).
 - the EXT-FA rules of the core (compat-tests testing spec 1.11, 2.9): a document with `type/ fa`
   in its metadata is a deterministic finite automaton diagram and `core.read({strict: true})`
   and `core.write` refuse it when it breaks the `CGML-FA-*` requirements; `core/alphabet` reads

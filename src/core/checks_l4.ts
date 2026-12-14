@@ -114,7 +114,7 @@ rule(
   ERROR,
   'the document contains at least one state machine graph',
   (ctx) => {
-    if (!ctx.doc.machines.length) {
+    if (!ctx.doc.machines.length && !ctx.doc.architectures.length) {
       ctx.emit('top-level-graphs', 'the document contains no top-level graphs', ctx.doc.root);
     }
   },
@@ -720,7 +720,7 @@ rule(
 );
 
 /** The commented text of a link target: name or dData. */
-function aspect(target: AnyNode | Transition, pivot: string): string | null {
+function aspect(target: AnyNode | model.ArchNode | Transition, pivot: string): string | null {
   if (pivot === 'dName') {
     return 'name' in target ? target.name : null;
   }
@@ -737,12 +737,13 @@ rule(
   ERROR,
   'dChunk is a substring of the commented aspect of the subject',
   (ctx) => {
-    const nodes = new Map<string | null, AnyNode>();
-    for (const node of model.iterNodes(ctx.doc)) {
+    const nodes = new Map<string | null, AnyNode | model.ArchNode>();
+    for (const node of model.iterAnyNodes(ctx.doc)) {
       nodes.set(node.id, node);
     }
-    for (const machine of ctx.doc.machines) {
-      const edges = new Map<string | null, Transition>(machine.transitions.map((t) => [t.id, t]));
+    for (const machine of model.iterLinkOwners(ctx.doc)) {
+      const owned = machine instanceof StateMachine ? machine.transitions : machine.connections;
+      const edges = new Map<string | null, Transition>(owned.map((t) => [t.id, t]));
       for (const link of machine.links) {
         const pivot = (link.pivot ?? '').trim();
         const chunk = link.chunk ?? '';

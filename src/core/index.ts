@@ -27,14 +27,21 @@ export { Block } from './actions';
 export { FORMAT_LAPKI, FORMAT_VALUE as FORMAT_STANDARD } from './dialect';
 export { ERROR, Finding, INFO, WARNING } from './findings';
 export { Param } from './meta';
+export { ARCH_FORMAT as FORMAT_ARCHITECTURE } from './model';
 export {
+  Architecture,
   Comment,
   CommentLink,
+  Connection,
   Document,
+  Element,
   Extension,
+  Junction,
   KeyDecl,
+  Level,
   Node,
   Point,
+  Port,
   Rect,
   Region,
   State,

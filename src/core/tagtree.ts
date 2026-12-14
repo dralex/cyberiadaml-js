@@ -22,6 +22,7 @@
 
 import { ERROR, INFO, WARNING } from './findings';
 import { STANDARD_KEY_IDS } from './keys';
+import { ARCH_FORMAT } from './model';
 import { Context, declare } from './rules';
 import { pyFloat, repr } from './util';
 import { XElement } from './xml';
@@ -147,6 +148,14 @@ declare(
   null,
   ['CGML-9.2-4'],
 );
+declare('arch-keys', 'CGML-ARCH-3.1-3', 2, ERROR, 'an architecture uses no state machine keys');
+declare(
+  'arch-edge-placement',
+  'CGML-ARCH-3.2-2',
+  2,
+  ERROR,
+  'the edges of an architecture are children of the root',
+);
 
 export const GRAPH_KEYS = ['dStateMachine', 'dName', 'dGeometry', 'dFormalName'];
 export const REGION_KEYS = ['dRegion', 'dName', 'dGeometry', 'dFormalName'];
@@ -181,6 +190,28 @@ const GEOMETRY_CONTENT: Map<string, [string[], number, number | null]> = new Map
   ['edge|dLabelGeometry', [['point', 'rect'], 1, 1]],
   ['edge|dSourcePoint', [['point'], 1, 1]],
   ['edge|dTargetPoint', [['point'], 1, 1]],
+]);
+
+// the graph kinds of an architecture (VALIDATOR-SPEC 9): the root, and the nested graph of an
+// element (its ports) or of a level (its elements)
+const ARCH_ROOT = 'arch';
+const ARCH_NESTED = 'arch-nested';
+const ARCH_FORBIDDEN_KEYS = [
+  'dStateMachine',
+  'dRegion',
+  'dSubmachineState',
+  'dCollapsed',
+  'dFormalName',
+];
+const ARCH_GRAPH_KEYS: Map<string, string[]> = new Map([
+  [ARCH_ROOT, ['dName', 'dGeometry']],
+  [ARCH_NESTED, []],
+]);
+const GRAPH_KIND_NAMES: Map<string, string> = new Map([
+  ['sm', 'state machine'],
+  ['region', 'region'],
+  [ARCH_ROOT, 'root'],
+  [ARCH_NESTED, 'nested'],
 ]);
 
 const MARKER_KEYS = ['dNote', 'dVertex', 'dSubmachineState'];
@@ -262,13 +293,23 @@ function firstKeyCheck(ctx: Context, ruleName: string, marker: string, datas: XE
   }
 }
 
-function checkEdge(ctx: Context, edge: XElement): void {
+/** Report a state machine key of an architecture; true when reported. */
+function archKey(ctx: Context, arch: boolean, child: XElement): boolean {
+  const key = child.get('key');
+  if (arch && key !== null && ARCH_FORBIDDEN_KEYS.includes(key)) {
+    ctx.emit('arch-keys', `data key ${key} is not used in an architecture`, child);
+    return true;
+  }
+  return false;
+}
+
+function checkEdge(ctx: Context, edge: XElement, arch = false): void {
   const datas: XElement[] = [];
   for (const child of edge.children) {
     if (child.tag === 'data') {
       datas.push(child);
       const key = child.get('key');
-      if (isStandard(key) && !EDGE_KEYS.includes(key!)) {
+      if (!archKey(ctx, arch, child) && isStandard(key) && !EDGE_KEYS.includes(key!)) {
         ctx.emit('key-usage', `data key ${key} is not admissible on an edge`, child);
       }
       checkDataContent(ctx, 'edge', child);
@@ -305,7 +346,7 @@ function checkSubmachineSubgraph(ctx: Context, graph: XElement): void {
   }
 }
 
-function checkNode(ctx: Context, node: XElement): void {
+function checkNode(ctx: Context, node: XElement, arch = false): void {
   const datas: XElement[] = [];
   const graphs: XElement[] = [];
   let seenGraph = false;
@@ -316,14 +357,14 @@ function checkNode(ctx: Context, node: XElement): void {
       }
       datas.push(child);
       const key = child.get('key');
-      if (isStandard(key) && !NODE_KEYS.includes(key!)) {
+      if (!archKey(ctx, arch, child) && isStandard(key) && !NODE_KEYS.includes(key!)) {
         ctx.emit('key-usage', `data key ${key} is not admissible on a node`, child);
       }
       checkDataContent(ctx, 'node', child);
     } else if (child.tag === 'graph') {
       seenGraph = true;
       graphs.push(child);
-      checkGraph(ctx, child, 'region');
+      checkGraph(ctx, child, arch ? ARCH_NESTED : 'region');
     } else if (child.tag === 'node') {
       ctx.emit(
         'composite-children',
@@ -348,7 +389,11 @@ function checkNode(ctx: Context, node: XElement): void {
     firstKeyCheck(ctx, 'note-first-key', 'dNote', datas);
     firstKeyCheck(ctx, 'submachine-first-key', 'dSubmachineState', datas);
   }
-  if (keys.includes('dSubmachineState')) {
+  if (arch) {
+    for (const graph of graphs.slice(1)) {
+      ctx.emit('tag-tree', 'a node of an architecture holds one nested graph', graph);
+    }
+  } else if (keys.includes('dSubmachineState')) {
     if (keys.includes('dData')) {
       ctx.emit(
         'submachine-no-data',
@@ -381,9 +426,15 @@ function checkNode(ctx: Context, node: XElement): void {
   }
 }
 
-/** Walk one graph: kind is 'sm' (top level) or 'region' (inside a node). */
+/**
+ * Walk one graph of a kind.
+ *
+ * The kind is 'sm' (top level) or 'region' (inside a node), or for an architecture ARCH_ROOT or
+ * ARCH_NESTED.
+ */
 function checkGraph(ctx: Context, graph: XElement, kind: string): void {
-  const allowed = kind === 'sm' ? GRAPH_KEYS : REGION_KEYS;
+  const arch = ARCH_GRAPH_KEYS.has(kind);
+  const allowed = arch ? ARCH_GRAPH_KEYS.get(kind)! : kind === 'sm' ? GRAPH_KEYS : REGION_KEYS;
   const orderRule = kind === 'sm' ? 'sm-child-order' : 'graph-child-order';
   const datas: XElement[] = [];
   let phase = 'data';
@@ -395,10 +446,10 @@ function checkGraph(ctx: Context, graph: XElement, kind: string): void {
         datas.push(child);
       }
       const key = child.get('key');
-      if (isStandard(key) && !allowed.includes(key!)) {
+      if (!archKey(ctx, arch, child) && isStandard(key) && !allowed.includes(key!)) {
         ctx.emit(
           'key-usage',
-          `data key ${key} is not admissible on a ${kind === 'sm' ? 'state machine' : 'region'} graph`,
+          `data key ${key} is not admissible on a ${GRAPH_KIND_NAMES.get(kind)} graph`,
           child,
         );
       }
@@ -412,13 +463,19 @@ function checkGraph(ctx: Context, graph: XElement, kind: string): void {
         );
       }
       phase = phase === 'data' ? 'node' : phase;
-      checkNode(ctx, child);
+      checkNode(ctx, child, arch);
     } else if (child.tag === 'edge') {
       if (kind === 'region') {
         ctx.emit('region-no-edges', 'edge inside a region subgraph', child);
+      } else if (kind === ARCH_NESTED) {
+        ctx.emit(
+          'arch-edge-placement',
+          `edge inside the nested graph ${repr(graph.get('id'))}`,
+          child,
+        );
       }
       phase = 'edge';
-      checkEdge(ctx, child);
+      checkEdge(ctx, child, arch);
     } else if (child.tag === 'graph') {
       ctx.emit(
         'graph-in-graph',
@@ -469,6 +526,10 @@ export function check(ctx: Context): void {
     return;
   }
   // graphml children: data<gFormat>, key*, graph*
+  const formats = root.children
+    .filter((c) => c.tag === 'data' && c.get('key') === 'gFormat')
+    .map((c) => (c.text ?? '').trim());
+  const top = formats.length && formats[0] === ARCH_FORMAT ? ARCH_ROOT : 'sm';
   let phase = 'gformat';
   let sawGformat = false;
   root.children.forEach((child, index) => {
@@ -501,7 +562,7 @@ export function check(ctx: Context): void {
       }
     } else if (child.tag === 'graph') {
       phase = 'graphs';
-      checkGraph(ctx, child, 'sm');
+      checkGraph(ctx, child, top);
     } else if (child.tag === 'node') {
       ctx.emit(
         'node-placement',
