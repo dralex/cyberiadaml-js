@@ -78,10 +78,10 @@ architecture/ robot.graphml</data>
   <edge id="w3" source="ok:2" target="uno:GND"/>
   <edge id="d1" source="uno:USB" target="robot:USB">
     <data key="dData">label/ CSV</data>
-    <data key="dGeometry"><point x="600" y="130"/><point x="700" y="120"/></data>
-    <data key="dSourcePoint"><point x="420" y="90"/></data>
-    <data key="dTargetPoint"><point x="0" y="40"/></data>
-    <data key="dLabelGeometry"><point x="650" y="110"/></data>
+    <data key="dGeometry"><point x="160" y="0"/><point x="160" y="-10"/></data>
+    <data key="dSourcePoint"><point x="0" y="0"/></data>
+    <data key="dTargetPoint"><point x="0" y="0"/></data>
+    <data key="dLabelGeometry"><point x="230" y="-26"/></data>
   </edge>
   <edge id="cNote-robot" source="cNote" target="robot"><data key="dPivot"/></edge>
   <edge id="cNote-uno-USB" source="cNote" target="uno:USB"><data key="dPivot"/></edge>

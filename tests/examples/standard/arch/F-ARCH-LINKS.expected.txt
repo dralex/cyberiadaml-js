@@ -58,10 +58,10 @@ architecture:
   connection "w3": "ok:2" -> "uno:GND"
   connection "d1": "uno:USB" -> "robot:USB"
     record "label": "CSV"
-    polyline: point 600.00 130.00 point 700.00 120.00
-    source-point: point 420.00 90.00
-    target-point: point 0.00 40.00
-    label-geometry: point 650.00 110.00
+    polyline: point 160.00 0.00 point 160.00 -10.00
+    source-point: point 0.00 0.00
+    target-point: point 0.00 0.00
+    label-geometry: point 230.00 -26.00
   comment-link "cNote-d1": "cNote" -> "d1" pivot ""
   comment-link "cNote-j1": "cNote" -> "j1" pivot ""
   comment-link "cNote-lScenario": "cNote" -> "lScenario" pivot ""
