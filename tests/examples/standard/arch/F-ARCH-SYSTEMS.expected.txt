@@ -1,0 +1,39 @@
+cgml-canonical-dump 1
+format: "Cyberiada-GraphML-Architecture-1.0"
+geometry-mode: short
+meta:
+  param "geometry": "short"
+  param "name": "Laboratory"
+architecture:
+  element "left":
+    name: "left"
+    record "type": "system"
+    record "name": "Left instrument"
+    record "architecture": "F-ARCH-INSTRUMENT.graphml"
+    geometry: rect 240.00 20.00 220.00 90.00
+    port "left:usb":
+      name: "usb"
+  comment "nMeta" formal:
+    name: "CGML_META"
+  element "pc1":
+    name: "pc1"
+    record "type": "pc"
+    geometry: rect 0.00 20.00 120.00 80.00
+    port "pc1:USB":
+      name: "USB"
+  element "pc2":
+    name: "pc2"
+    record "type": "pc"
+    geometry: rect 0.00 160.00 120.00 80.00
+    port "pc2:USB":
+      name: "USB"
+  element "right":
+    name: "right"
+    record "type": "system"
+    record "name": "Right instrument"
+    record "architecture": "F-ARCH-INSTRUMENT.graphml"
+    geometry: rect 240.00 160.00 220.00 90.00
+    port "right:usb":
+      name: "usb"
+  connection "d1": "left:usb" -> "pc1:USB"
+  connection "d2": "right:usb" -> "pc2:USB"

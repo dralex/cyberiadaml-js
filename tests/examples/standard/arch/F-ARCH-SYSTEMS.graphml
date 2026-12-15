@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ Laboratory
+
+geometry/ short</data>
+  </node>
+  <node id="pc1">
+    <data key="dName">pc1</data>
+    <data key="dData">type/ pc</data>
+    <data key="dGeometry"><rect x="0" y="20" width="120" height="80"/></data>
+    <graph id="pc1:">
+      <node id="pc1:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+    </graph>
+  </node>
+  <node id="pc2">
+    <data key="dName">pc2</data>
+    <data key="dData">type/ pc</data>
+    <data key="dGeometry"><rect x="0" y="160" width="120" height="80"/></data>
+    <graph id="pc2:">
+      <node id="pc2:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+    </graph>
+  </node>
+  <node id="left">
+    <data key="dName">left</data>
+    <data key="dData">type/ system
+
+name/ Left instrument
+
+architecture/ F-ARCH-INSTRUMENT.graphml</data>
+    <data key="dGeometry"><rect x="240" y="20" width="220" height="90"/></data>
+    <graph id="left:">
+      <node id="left:usb"><data key="dVertex">port</data><data key="dName">usb</data></node>
+    </graph>
+  </node>
+  <node id="right">
+    <data key="dName">right</data>
+    <data key="dData">type/ system
+
+name/ Right instrument
+
+architecture/ F-ARCH-INSTRUMENT.graphml</data>
+    <data key="dGeometry"><rect x="240" y="160" width="220" height="90"/></data>
+    <graph id="right:">
+      <node id="right:usb"><data key="dVertex">port</data><data key="dName">usb</data></node>
+    </graph>
+  </node>
+  <edge id="d1" source="left:usb" target="pc1:USB"/>
+  <edge id="d2" source="right:usb" target="pc2:USB"/>
+</graph>
+</graphml>

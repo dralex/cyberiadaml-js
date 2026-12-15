@@ -8,8 +8,9 @@ Added:
   architecture is refused, `CGML-ARCH-3.1-2`, and `parseCGML` refuses it), the model
   (`Architecture`, `Element`, `Level`, `Port`, `Junction`, `Connection`, the records), the
   EXT-ARCH rules (`checks_arch.ts`), the dump and the writer of the dialect;
-  `core.FORMAT_ARCHITECTURE`; the standard examples re-synced at compat-tests 21db461 (the
-  `arch/` examples and the `X-ARCH-*` negatives).
+  `core.FORMAT_ARCHITECTURE`. The rules are those of ARCH-extension 0.2: a platform only beside a
+  `run/`, the level of a whole diagram, a non-empty `architecture/`. The standard examples are
+  re-synced at compat-tests 4da2757 (the `arch/` examples and the `X-ARCH-*` negatives).
 - the EXT-FA rules of the core (compat-tests testing spec 1.11, 2.9): a document with `type/ fa`
   in its metadata is a deterministic finite automaton diagram and `core.read({strict: true})`
   and `core.write` refuse it when it breaks the `CGML-FA-*` requirements; `core/alphabet` reads

@@ -54,6 +54,7 @@ const FORMAL_NAME_RE = /^[A-Za-z_][A-Za-z_0-9]*\n?$/;
 const TIME_RE = /^[0-9]+(\.[0-9]+)? [pnumkMG]?s\n?$/;
 const TYPE_RECORD = 'type';
 const RUN_RECORD = 'run';
+const REFERENCE_RECORD = 'architecture';
 const LEVEL_RECORD = 'level';
 const TIME_RECORD = 'time';
 const LABEL_RECORD = 'label';
@@ -263,6 +264,27 @@ rule('arch-run', 'CGML-ARCH-8-1', 3, ERROR, 'an element has at most one non-empt
 });
 
 rule(
+  'arch-reference',
+  'CGML-ARCH-10-1',
+  3,
+  ERROR,
+  'the architecture/ of an element is a non-empty path',
+  (ctx) => {
+    for (const element of elements(ctx)) {
+      for (const rec of element.records) {
+        if (rec.name === REFERENCE_RECORD && !rec.value.trim()) {
+          ctx.emit(
+            'arch-reference',
+            `element ${repr(element.id)}: architecture/ is empty`,
+            element.elem,
+          );
+        }
+      }
+    }
+  },
+);
+
+rule(
   'arch-level-time',
   'CGML-ARCH-9-2',
   3,
@@ -353,7 +375,7 @@ rule(
   'CGML-ARCH-3.3-1',
   4,
   ERROR,
-  'the root holds one unlinked CGML_META with name/ and platform/',
+  'the root holds one unlinked CGML_META with name/, and platform/ when an element has run/',
   (ctx) => {
     const archs = architectures(ctx);
     if (!archs.length) {
@@ -368,7 +390,11 @@ rule(
     for (const extra of metas.slice(1)) {
       ctx.emit('arch-meta', `a second CGML_META ${repr(extra.id)}`, extra.elem);
     }
-    for (const name of ['name', 'platform']) {
+    const required = ['name'];
+    if (elements(ctx).some((e) => e.records.some((r) => r.name === RUN_RECORD))) {
+      required.push('platform');
+    }
+    for (const name of required) {
       if (doc.param(name) === null) {
         ctx.emit('arch-meta', `CGML_META has no ${name}/`, doc.metaComment.elem);
       }
@@ -517,6 +543,31 @@ rule(
           ctx.emit('arch-levels', `level ${repr(child.id)} has no dName`, child.elem);
         }
       }
+    }
+  },
+);
+
+rule(
+  'arch-mark',
+  'CGML-ARCH-9-4',
+  4,
+  ERROR,
+  'the level/ of CGML_META excludes the level nodes, its time/ is a time',
+  (ctx) => {
+    if (!arch(ctx) || ctx.doc.metaComment === null) {
+      return;
+    }
+    const elem = ctx.doc.metaComment.elem;
+    const kind = ctx.doc.param(LEVEL_RECORD);
+    const time = ctx.doc.param(TIME_RECORD);
+    if (kind !== null && !kind.trim()) {
+      ctx.emit('arch-mark', 'CGML_META: level/ is empty', elem);
+    }
+    if (time !== null && !TIME_RE.test(time.trim())) {
+      ctx.emit('arch-mark', `CGML_META: time/ ${repr(time)} is not a time`, elem);
+    }
+    if (kind !== null && [...nodes(ctx)].some((n) => n instanceof Level)) {
+      ctx.emit('arch-mark', 'level/ in CGML_META beside a level node', elem);
     }
   },
 );

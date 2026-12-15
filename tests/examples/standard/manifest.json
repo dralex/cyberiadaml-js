@@ -659,6 +659,19 @@
         "CGML-ARCH-5.1-3"
       ]
     },
+    "arch/F-ARCH-SYSTEMS": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-3.3-1",
+        "CGML-ARCH-10-1"
+      ]
+    },
+    "arch/F-ARCH-INSTRUMENT": {
+      "profile": "EXT-ARCH",
+      "requirements": [
+        "CGML-ARCH-9-4"
+      ]
+    },
     "arch/F-ARCH-VOLTMETER": {
       "profile": "EXT-ARCH",
       "requirements": [
@@ -836,6 +849,15 @@
     },
     "arch/negative/X-ARCH-9-2-time": {
       "reject": "CGML-ARCH-9-2"
+    },
+    "arch/negative/X-ARCH-9-4-mark-and-level": {
+      "reject": "CGML-ARCH-9-4"
+    },
+    "arch/negative/X-ARCH-9-4-time": {
+      "reject": "CGML-ARCH-9-4"
+    },
+    "arch/negative/X-ARCH-10-1-empty": {
+      "reject": "CGML-ARCH-10-1"
     }
   },
   "twins": [

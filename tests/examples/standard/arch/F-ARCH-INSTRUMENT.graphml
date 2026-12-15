@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+<key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+<key id="dName" for="node" attr.name="name" attr.type="string"/>
+<key id="dNote" for="node" attr.name="note" attr.type="string"/>
+<key id="dData" for="node" attr.name="data" attr.type="string"/>
+<key id="dData" for="edge" attr.name="data" attr.type="string"/>
+<key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+<key id="dGeometry" for="node" attr.name="geometry"/>
+<graph id="G" edgedefault="directed">
+  <node id="nMeta">
+    <data key="dNote">formal</data>
+    <data key="dName">CGML_META</data>
+    <data key="dData">name/ Instrument
+
+platform/ ArduinoUno
+
+level/ scenario
+
+time/ 10 ms
+
+geometry/ short</data>
+  </node>
+  <node id="uno">
+    <data key="dName">uno</data>
+    <data key="dData">type/ arduino-uno-r3
+
+run/ instrument.graphml</data>
+    <data key="dGeometry"><rect x="320" y="40" width="420" height="180"/></data>
+    <graph id="uno:">
+      <node id="uno:A1"><data key="dVertex">port</data><data key="dName">A1</data></node>
+      <node id="uno:GND"><data key="dVertex">port</data><data key="dName">GND</data></node>
+      <node id="uno:USB"><data key="dVertex">port</data><data key="dName">USB</data></node>
+    </graph>
+  </node>
+  <node id="usb">
+    <data key="dName">usb</data>
+    <data key="dData">type/ boundary
+
+name/ Measurement log</data>
+    <data key="dGeometry"><rect x="200" y="120" width="60" height="20"/></data>
+    <graph id="usb:">
+      <node id="usb:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+    </graph>
+  </node>
+  <node id="probe">
+    <data key="dName">probe</data>
+    <data key="dData">type/ boundary
+
+name/ Measured voltage</data>
+    <data key="dGeometry"><rect x="0" y="310" width="60" height="20"/></data>
+    <graph id="probe:">
+      <node id="probe:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+    </graph>
+  </node>
+  <node id="R1">
+    <data key="dName">R1</data>
+    <data key="dData">type/ resistor
+
+R/ 22 kOhm</data>
+    <data key="dGeometry"><rect x="110" y="290" width="90" height="60"/></data>
+    <graph id="R1:">
+      <node id="R1:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="R1:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="R2">
+    <data key="dName">R2</data>
+    <data key="dData">type/ resistor
+
+R/ 10 kOhm</data>
+    <data key="dGeometry"><rect x="320" y="290" width="90" height="60"/></data>
+    <graph id="R2:">
+      <node id="R2:1"><data key="dVertex">port</data><data key="dName">1</data></node>
+      <node id="R2:2"><data key="dVertex">port</data><data key="dName">2</data></node>
+    </graph>
+  </node>
+  <node id="j1"><data key="dVertex">junction</data><data key="dGeometry"><point x="260" y="320"/></data></node>
+  <edge id="w1" source="probe:1" target="R1:1"/>
+  <edge id="w2" source="R1:2" target="j1"/>
+  <edge id="w3" source="j1" target="R2:1"/>
+  <edge id="w4" source="j1" target="uno:A1"/>
+  <edge id="w5" source="R2:2" target="uno:GND"/>
+  <edge id="d1" source="uno:USB" target="usb:1"/>
+</graph>
+</graphml>

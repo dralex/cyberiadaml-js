@@ -16,7 +16,9 @@
   </node>
   <node id="uno">
     <data key="dName">uno</data>
-    <data key="dData">type/ arduino-uno-r3</data>
+    <data key="dData">type/ arduino-uno-r3
+
+run/ main.graphml</data>
     <data key="dGeometry"><rect x="300" y="200" width="420" height="160"/></data>
     <graph id="uno:">
       <node id="uno:A1"><data key="dVertex">port</data><data key="dName">A1</data></node>
